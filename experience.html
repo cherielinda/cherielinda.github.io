@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFQ7XP05PY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LFQ7XP05PY');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p:domain_verify" content="d612c7126628212b8efc2bb4ccb4656c">
+  <title>Cherie Linda</title>
+  <meta name="description" content="You don't have to explain why you're here.">
+  <meta name="author" content="Cherie Linda">
+  <link rel="canonical" href="https://cherielinda.com">
+  <meta name="theme-color" content="#2A0C12">
+  <meta property="og:title" content="Cherie Linda">
+  <meta property="og:description" content="You don't have to explain why you're here.">
+  <meta property="og:image" content="https://cherielinda.com/book_cover.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cherielinda.com">
+  <link rel="icon" href="/favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --powder: #F2E6E1;
+      --powder-soft: #C9AEA9;
+      --rose: #B9707A;
+      --candle: #D9A86C;
+      --oxblood: #4A1420;
+      --bg: #3A0F19;
+      --soft: 14px;          /* texture blur, sharpens with depth */
+      --fade: 1.8s;
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--powder);
+      font-family: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+      font-optical-sizing: auto;
+      font-size: 1.1875rem;
+      line-height: 1.65;
+      font-feature-settings: "kern", "liga", "onum";
+      transition: background-color 2.5s ease;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 1.5px solid var(--candle); outline-offset: 5px; }
+    button { font: inherit; color: inherit; }
+    [hidden] { display: none !important; }
+
+    /* Velvet texture: blurred at the door, sharpening as she goes deeper */
+    .atmos {
+      position: fixed; inset: -40px;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(var(--soft));
+      opacity: 0.3;
+      transition: filter 3s ease;
+    }
+    .atmos svg { width: 100%; height: 100%; display: block; }
+    .vignette {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(0,0,0,0.55) 100%);
+    }
+    .stage { position: relative; z-index: 1; }
+
+    /* Ink: text bleeds into the page instead of sliding in */
+    .ink { opacity: 0; filter: blur(7px); transition: opacity var(--fade) ease, filter calc(var(--fade) * 1.2) ease; }
+    .ink.is-in { opacity: 1; filter: blur(0); }
+    .dissolve { opacity: 0 !important; filter: blur(8px) !important; transition: opacity 1.4s ease, filter 1.4s ease !important; }
+
+    /* One canvas, one thought */
+    .canvas {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem var(--gutter);
+      max-width: 52rem;
+      margin: 0 auto;
+    }
+
+    /* Threshold */
+    .wordmark { font-style: italic; font-size: 1.25rem; margin: 0 0 3rem; color: var(--powder-soft); }
+    .threshold h1 {
+      margin: 0 0 3rem;
+      font-size: clamp(2.5rem, 7vw, 4.75rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      max-width: 16ch;
+    }
+    .doors { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; align-items: baseline; }
+    .door {
+      background: none; border: 0; padding: 0.4rem 0; cursor: pointer;
+      font-size: 1.25rem;
+      border-bottom: 1px solid var(--powder-soft);
+    }
+    .door:hover { border-bottom-color: var(--powder); }
+    .door-quiet { font-size: 1rem; color: var(--powder-soft); border-bottom-color: transparent; }
+    .door-quiet:hover { border-bottom-color: var(--powder-soft); }
+    .return-note { margin: 0 0 2rem; font-style: italic; color: var(--powder-soft); }
+
+    /* Ritual of declarations */
+    .ritual .lead { margin: 0 0 0.5rem; font-size: clamp(1.75rem, 4.5vw, 2.75rem); font-weight: 400; line-height: 1.15; }
+    .ritual .how { margin: 0 0 3rem; font-size: 1rem; color: var(--powder-soft); font-style: italic; }
+    .claims { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
+    .claim {
+      display: grid;
+      grid-template-columns: 2.75rem 1fr;
+      gap: 1.25rem;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      background: none; border: 0; padding: 0.25rem 0;
+      cursor: pointer;
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+      font-size: clamp(1.25rem, 3vw, 1.625rem);
+      line-height: 1.35;
+      color: var(--powder-soft);
+      transition: color 0.6s ease;
+    }
+    .claim:hover, .claim.is-holding, .claim:focus-visible { color: var(--powder); }
+    .ring { width: 2.75rem; height: 2.75rem; }
+    .ring circle { fill: none; stroke-width: 2; }
+    .ring .track { stroke: rgba(242, 230, 225, 0.25); }
+    .ring .fill {
+      stroke: var(--candle);
+      stroke-dasharray: 113.1;
+      stroke-dashoffset: 113.1;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    .skip { margin-top: 4rem; font-size: 0.9375rem; color: var(--powder-soft); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.22em; align-self: flex-start; }
+
+    /* Reading */
+    .reading .echo { margin: 0 0 0.6rem; font-style: italic; font-size: clamp(1.25rem, 3vw, 1.625rem); line-height: 1.4; color: var(--powder-soft); }
+    .reading .verdict { margin: 2.75rem 0 0.75rem; font-size: clamp(2rem, 5.5vw, 3.5rem); line-height: 1.1; font-weight: 400; }
+    .reading .why { margin: 0 0 2.5rem; max-width: 34rem; }
+    .press {
+      align-self: flex-start;
+      background: var(--powder); color: var(--oxblood);
+      border: 0; padding: 0.95rem 1.75rem; cursor: pointer;
+      font-size: 1.0625rem;
+      box-shadow: 0 3px 0 #8C6F69;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .press:active { transform: translateY(3px); box-shadow: 0 0 0 #8C6F69; }
+
+    /* The house */
+    .house { padding-bottom: 10rem; }
+    .room {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 18vh var(--gutter) 10vh;
+      max-width: 62rem;
+      margin: 0 auto;
+    }
+    .room-name {
+      margin: 0 0 2rem;
+      font-size: clamp(2.25rem, 6.5vw, 4.25rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+    .room-name em { font-weight: 400; }
+    .room p { max-width: 34rem; margin: 0 0 1.25rem; }
+    .room .quiet { color: var(--powder-soft); font-size: 1rem; }
+    .yours { font-style: italic; color: var(--candle); margin: 0 0 1.5rem; font-size: 1.0625rem; }
+    .price { font-variant-numeric: lining-nums; color: var(--powder-soft); }
+    .take {
+      display: inline-block; margin-top: 1rem;
+      font-size: 1.125rem;
+    }
+    .been-here { font-size: 0.9375rem; color: var(--powder-soft); font-style: italic; }
+
+    .library { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+    .library img { width: 100%; height: auto; display: block; box-shadow: 18px 22px 0 rgba(0,0,0,0.35); }
+
+    /* Tactile player */
+    .console {
+      margin: 3rem 0 2rem;
+      max-width: 30rem;
+      padding: 1.5rem 1.5rem 1.25rem;
+      background: linear-gradient(#22090E, #1A060B);
+      border: 1px solid rgba(242, 230, 225, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 18px 40px rgba(0,0,0,0.45);
+    }
+    .console-window {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+      padding: 0.6rem 0.85rem;
+      background: #0C0305;
+      border: 1px solid rgba(0,0,0,0.6);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.7);
+      font-size: 0.9375rem;
+      color: var(--candle);
+      margin-bottom: 1.25rem;
+    }
+    .console-window .state { color: var(--powder-soft); font-style: italic; }
+    .console-row { display: flex; align-items: center; gap: 1.5rem; }
+    .key {
+      flex: none;
+      width: 4.25rem; height: 3rem;
+      background: linear-gradient(#3B1A20, #2A0F15);
+      border: 1px solid rgba(0,0,0,0.7);
+      box-shadow: 0 4px 0 #0A0204, inset 0 1px 0 rgba(255,255,255,0.08);
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--powder);
+      transition: transform 0.07s ease, box-shadow 0.07s ease;
+    }
+    .key[aria-pressed="true"] { transform: translateY(3px); box-shadow: 0 1px 0 #0A0204, inset 0 2px 4px rgba(0,0,0,0.6); color: var(--candle); }
+    .fader { flex: 1; display: grid; gap: 0.35rem; }
+    .fader label { font-size: 0.8125rem; color: var(--powder-soft); }
+    .fader input { -webkit-appearance: none; appearance: none; width: 100%; height: 2rem; background: transparent; cursor: pointer; }
+    .fader input::-webkit-slider-runnable-track { height: 3px; background: #0C0305; box-shadow: inset 0 1px 2px rgba(0,0,0,0.8); }
+    .fader input::-moz-range-track { height: 3px; background: #0C0305; }
+    .fader input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 26px; margin-top: -11.5px; background: linear-gradient(90deg, #8C6F69, #E7D6D0 45%, #8C6F69); border: 1px solid #1A060B; }
+    .fader input::-moz-range-thumb { width: 14px; height: 26px; border-radius: 0; background: linear-gradient(90deg, #8C6F69, #E7D6D0 45%, #8C6F69); border: 1px solid #1A060B; }
+
+    /* Midnight room */
+    .midnight-line { font-size: clamp(1.75rem, 4.5vw, 2.75rem); line-height: 1.25; max-width: 22ch; margin: 1rem 0 1.5rem; font-style: italic; }
+    .locked { color: var(--powder-soft); font-style: italic; }
+
+    /* Request overlay */
+    .request {
+      position: fixed; inset: 0; z-index: 10;
+      background: #0B0306;
+      overflow-y: auto;
+    }
+    .request .canvas { max-width: 44rem; }
+    .request label { display: block; font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 1.2; margin: 0 0 1.5rem; }
+    .request .hint { margin: -0.75rem 0 1.5rem; font-size: 1rem; color: var(--powder-soft); font-style: italic; }
+    .request textarea, .request input[type="email"] {
+      width: 100%;
+      background: transparent;
+      border: 0; border-bottom: 1px solid var(--powder-soft);
+      color: var(--powder);
+      font: inherit; font-size: 1.25rem;
+      padding: 0.5rem 0;
+      resize: none;
+    }
+    .request textarea:focus, .request input:focus { outline: none; border-bottom-color: var(--candle); }
+    .request .row { display: flex; gap: 2rem; align-items: baseline; margin-top: 2.5rem; }
+    .linkish { background: none; border: 0; padding: 0; cursor: pointer; color: var(--powder-soft); text-decoration: underline; text-underline-offset: 0.22em; font-size: 1rem; }
+    .request .error { color: var(--candle); font-size: 1rem; margin-top: 1rem; min-height: 1.5em; }
+
+    footer.sign-off {
+      padding: 6rem var(--gutter) 3rem;
+      max-width: 62rem; margin: 0 auto;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem;
+      font-size: 0.9375rem; color: var(--powder-soft);
+    }
+
+    @media (max-width: 720px) {
+      .library { grid-template-columns: 1fr; }
+      .library img { max-width: 12rem; }
+      .room { padding-top: 14vh; }
+      .console-row { gap: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root { --fade: 0.01s; }
+      .ink { filter: none; }
+      .atmos { transition: none; }
+      body { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="atmos" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <filter id="velvet">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.032" numOctaves="3" seed="7"/>
+        <feColorMatrix values="0 0 0 0 0.42  0 0 0 0 0.08  0 0 0 0 0.13  0 0 0 1.2 -0.35"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#velvet)"/>
+    </svg>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <main class="stage">
+
+    <!-- Threshold -->
+    <section class="canvas threshold" id="threshold" aria-labelledby="t-title">
+      <p class="wordmark ink">Cherie Linda</p>
+      <p class="return-note ink" id="return-note" hidden></p>
+      <h1 class="ink" id="t-title">You don't have to explain why you're here.</h1>
+      <div class="doors ink">
+        <button class="door" data-door="sound">Enter with sound</button>
+        <button class="door" data-door="silence">Enter in silence</button>
+      </div>
+    </section>
+
+    <!-- Declarations -->
+    <section class="canvas ritual" id="ritual" hidden aria-live="polite">
+      <h2 class="lead ink" id="r-lead"></h2>
+      <p class="how ink">Press and hold the one that is yours.</p>
+      <ul class="claims" id="r-claims"></ul>
+      <button class="skip ink" id="r-skip">Go straight in</button>
+    </section>
+
+    <!-- Reading -->
+    <section class="canvas reading" id="reading" hidden aria-live="polite">
+      <div id="echoes"></div>
+      <h2 class="verdict ink" id="verdict"></h2>
+      <p class="why ink" id="why"></p>
+      <button class="press ink" id="enter-house">Go in</button>
+    </section>
+
+    <!-- The house -->
+    <div class="house" id="house" hidden>
+
+      <section class="room" id="vestibule" data-depth="0.05">
+        <h2 class="room-name ink">The vestibule</h2>
+        <p class="ink">Leave something at the door. Five phrases for when no feels too harsh and explaining feels like a debt. They're free.</p>
+        <a class="take ink" href="https://pensight.com/x/cherielinda/boundary-vault" data-track="boundary-vault">Take the five phrases</a>
+      </section>
+
+      <section class="room" id="library" data-depth="0.18">
+        <div class="library">
+          <img class="ink" src="/book_cover.jpg" width="1600" height="2560" alt="Cover of I Don't Argue by Cherie Linda" loading="lazy">
+          <div>
+            <h2 class="room-name ink">The library</h2>
+            <p class="ink"><em>I Don't Argue.</em> For women who are done explaining themselves.</p>
+            <p class="ink">You don't owe anyone a closing argument. Everything else in this house begins here.</p>
+            <a class="take ink" href="https://www.amazon.com/Dont-Argue-Women-Explaining-Themselves-ebook/dp/B0FXT4JXV8" data-track="product-book">Read it on Kindle</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="room" id="sacred-no" data-depth="0.32">
+        <p class="yours ink" hidden>This one is yours.</p>
+        <h2 class="room-name ink">The Sacred No</h2>
+        <p class="ink">For the yes you've been saying in someone else's voice. A guided audio practice, a ritual guide, and the words for no when no has always cost you something.</p>
+        <p class="price ink">$147</p>
+        <a class="take ink" href="https://pensight.com/x/cherielinda/the-sacred-no" data-track="product-sacred-no">Receive The Sacred No</a>
+        <p class="been-here ink" hidden>You've been here before.</p>
+      </section>
+
+      <section class="room" id="inner-daughter" data-depth="0.44">
+        <p class="yours ink" hidden>This one is yours.</p>
+        <h2 class="room-name ink">The Inner Daughter</h2>
+        <p class="ink">For the one who became the adult too early. An audio journey called <em>You Were Always the Child</em>, a guided video, and a ritual guide for setting it down.</p>
+        <p class="price ink">$297</p>
+        <a class="take ink" href="https://pensight.com/x/cherielinda/inner-daughter" data-track="product-inner-daughter">Receive The Inner Daughter</a>
+        <p class="been-here ink" hidden>You've been here before.</p>
+      </section>
+
+      <section class="room" id="velvet-room" data-depth="0.58">
+        <p class="yours ink" hidden>This one is yours.</p>
+        <h2 class="room-name ink">The Velvet Room</h2>
+        <p class="ink">Five audio rituals and five ritual videos, among them <em>The Inner No</em>, <em>The Sacred Closure</em>, and <em>Energy Alchemy</em>. Both ritual guides are inside. Everything, kept in one place.</p>
+
+        <div class="console ink" role="group" aria-label="Listen to an excerpt">
+          <div class="console-window"><span id="track-name">The Inner No, an excerpt</span><span class="state" id="track-state">Ready</span></div>
+          <div class="console-row">
+            <button class="key" id="listen" aria-pressed="false">Listen</button>
+            <div class="fader">
+              <label for="room-tone">Room tone</label>
+              <input type="range" id="room-tone" min="0" max="100" value="40">
+            </div>
+          </div>
+        </div>
+        <audio id="excerpt" preload="none" src="audio/velvet-excerpt.mp3"></audio>
+
+        <p class="price ink">$497</p>
+        <a class="take ink" href="https://pensight.com/x/cherielinda/the-velvet-room" data-track="product-velvet-room">Enter The Velvet Room</a>
+        <p class="been-here ink" hidden>You've been here before.</p>
+      </section>
+
+      <section class="room" id="membership" data-depth="0.7">
+        <p class="yours ink" hidden>This one is yours.</p>
+        <h2 class="room-name ink">The room that changes</h2>
+        <p class="ink">Something new is left here each month, only for the women who hold a key. A new ritual, guides for resetting your body and your calendar, and two questions a month that I answer myself.</p>
+        <p class="price ink">$97 a month</p>
+        <a class="take ink" href="https://pensight.com/x/cherielinda" data-track="product-membership">Take a key</a>
+        <p class="been-here ink" hidden>You've been here before.</p>
+      </section>
+
+      <section class="room" id="midnight" data-depth="0.84">
+        <h2 class="room-name ink">The midnight room</h2>
+        <div id="midnight-open" hidden>
+          <p class="quiet ink">Tonight's line.</p>
+          <p class="midnight-line ink" id="midnight-line"></p>
+          <p class="quiet ink">It changes every night. The room closes at four.</p>
+        </div>
+        <p class="locked ink" id="midnight-locked">This room opens after dark. Come back after nine.</p>
+      </section>
+
+      <section class="room" id="private" data-depth="1">
+        <p class="yours ink" hidden>This one is yours.</p>
+        <h2 class="room-name ink">The private room</h2>
+        <p class="ink">Tell me the moment you're in. I'll record a ritual for it, five to ten minutes in my voice, and send it only to you.</p>
+        <p class="price ink">$697, by request</p>
+        <button class="press ink" id="open-request">Make a request</button>
+      </section>
+
+      <footer class="sign-off">
+        <span>Letters, when I write them, <a href="https://cherielinda.substack.com" data-track="substack-footer">on Substack</a></span>
+        <a href="mailto:hello@cherielinda.com">hello@cherielinda.com</a>
+        <span>© 2026 Cherie Linda</span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Private request: one thought per screen -->
+  <div class="request" id="request" hidden role="dialog" aria-modal="true" aria-label="Request a private ritual">
+    <form class="canvas" id="request-form" novalidate>
+      <div class="q" data-q="0">
+        <label for="q-moment" class="ink">What moment are you in?</label>
+        <p class="hint ink">Say as much or as little as you like. No one reads this but me.</p>
+        <textarea id="q-moment" rows="4" class="ink"></textarea>
+      </div>
+      <div class="q" data-q="1" hidden>
+        <label for="q-never" class="ink">Is there anything I should never say to you?</label>
+        <p class="hint ink">A word, a name, a phrase. You can leave this empty.</p>
+        <textarea id="q-never" rows="3" class="ink"></textarea>
+      </div>
+      <div class="q" data-q="2" hidden>
+        <label for="q-email" class="ink">Where should it find you?</label>
+        <input type="email" id="q-email" autocomplete="email" class="ink">
+      </div>
+      <p class="error" id="q-error" role="alert"></p>
+      <div class="row">
+        <button type="submit" class="press" id="q-next">Continue</button>
+        <button type="button" class="linkish" id="q-close">Leave the room</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+  (function () {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var $ = function (s) { return document.querySelector(s); };
+
+    /* ---------- Memory, kept in her own browser only ---------- */
+    var memory = { visits: 0, claims: [], room: null, seen: [] };
+    try { memory = Object.assign(memory, JSON.parse(localStorage.getItem('cl-house') || '{}')); } catch (e) {}
+    function remember() { try { localStorage.setItem('cl-house', JSON.stringify(memory)); } catch (e) {} }
+    memory.visits += 1; remember();
+
+    /* ---------- Atmosphere ---------- */
+    var depthColors = [[58,15,25],[42,12,18],[26,7,12],[12,3,6]];
+    function setDepth(d) {
+      d = Math.max(0, Math.min(1, d));
+      var seg = d * (depthColors.length - 1), i = Math.min(Math.floor(seg), depthColors.length - 2), t = seg - i;
+      var c = depthColors[i].map(function (v, k) { return Math.round(v + (depthColors[i + 1][k] - v) * t); });
+      document.body.style.backgroundColor = 'rgb(' + c.join(',') + ')';
+      document.documentElement.style.setProperty('--soft', (14 - d * 13).toFixed(1) + 'px');
+      sound.depth(d);
+    }
+
+    /* ---------- Sound, synthesized, only after she chooses it ---------- */
+    var sound = (function () {
+      var ctx = null, master, filter, oscs = [], on = false, tone = 0.4;
+      function start() {
+        try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+        master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+        filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 900; filter.Q.value = 0.7; filter.connect(master);
+        [[55, 'sine', 0.5], [82.6, 'triangle', 0.18], [110.4, 'sine', 0.12]].forEach(function (o) {
+          var osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = o[1]; osc.frequency.value = o[0]; g.gain.value = o[2];
+          osc.connect(g); g.connect(filter); osc.start(); oscs.push(osc);
+        });
+        // brown-noise room tone
+        var len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), data = buf.getChannelData(0), last = 0;
+        for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; data[i] = last * 3; }
+        var noise = ctx.createBufferSource(), ng = ctx.createGain();
+        noise.buffer = buf; noise.loop = true; ng.gain.value = 0.35; noise.connect(ng); ng.connect(filter); noise.start();
+        // slow breathing on the filter
+        var lfo = ctx.createOscillator(), lg = ctx.createGain();
+        lfo.frequency.value = 0.07; lg.gain.value = 120; lfo.connect(lg); lg.connect(filter.frequency); lfo.start();
+        on = true; setLevel();
+      }
+      function setLevel() { if (on) master.gain.setTargetAtTime(0.16 * tone, ctx.currentTime, 1.5); }
+      function burst(freq, q, dur, gain, type) {
+        var n = Math.floor(ctx.sampleRate * dur), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+        for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 6);
+        var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        s.buffer = b; f.type = type || 'bandpass'; f.frequency.value = freq; f.Q.value = q; g.gain.value = gain;
+        s.connect(f); f.connect(g); g.connect(ctx.destination); s.start();
+      }
+      return {
+        start: start,
+        enabled: function () { return on; },
+        level: function (v) { tone = v; setLevel(); },
+        depth: function (d) {
+          if (!on) return;
+          filter.frequency.setTargetAtTime(900 - d * 620, ctx.currentTime, 2);
+          oscs.forEach(function (o, i) { o.detune.setTargetAtTime(-d * 300 - i * 4, ctx.currentTime, 3); });
+        },
+        // the heavy snap of an old receiver key
+        click: function () {
+          if (!on) return;
+          burst(2600, 3, 0.012, 0.5);
+          var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+          o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.09);
+          g.gain.setValueAtTime(0.35, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.15);
+        },
+        // a needle settling before the next thought
+        crackle: function () {
+          if (!on) return;
+          for (var i = 0; i < 14; i++) {
+            setTimeout(function () { burst(3800 + Math.random() * 2000, 1, 0.004, 0.08 + Math.random() * 0.12, 'highpass'); }, Math.random() * 1100);
+          }
+        }
+      };
+    })();
+
+    /* ---------- Ink reveals ---------- */
+    function inkIn(scope) {
+      var els = (scope || document).querySelectorAll('.ink:not(.is-in)');
+      els.forEach(function (el, i) {
+        if (el.closest('[hidden]')) return;
+        setTimeout(function () { el.classList.add('is-in'); }, reduced ? 0 : 250 + i * 420);
+      });
+    }
+    function swap(fromEl, toEl, then) {
+      var wait = reduced ? 0 : 1400;
+      fromEl.querySelectorAll('.ink').forEach(function (el) { el.classList.add('dissolve'); });
+      setTimeout(function () {
+        fromEl.hidden = true;
+        fromEl.querySelectorAll('.ink').forEach(function (el) { el.classList.remove('dissolve', 'is-in'); });
+        toEl.hidden = false;
+        if (then) then();
+        inkIn(toEl);
+        var focusable = toEl.querySelector('h1, h2, [tabindex="-1"]');
+        if (focusable) { focusable.setAttribute('tabindex', '-1'); focusable.focus({ preventScroll: true }); }
+        window.scrollTo(0, 0);
+      }, wait);
+    }
+
+    /* ---------- Threshold ---------- */
+    var threshold = $('#threshold');
+    if (memory.visits > 1) {
+      var note = $('#return-note');
+      var names = { 'sacred-no': 'The Sacred No', 'inner-daughter': 'The Inner Daughter', 'velvet-room': 'The Velvet Room', 'membership': 'the room that changes', 'private': 'the private room' };
+      note.textContent = memory.room ? 'Welcome back. Last time, you were drawn to ' + names[memory.room] + '.' : 'Welcome back.';
+      note.hidden = false;
+    }
+    document.querySelectorAll('[data-door]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.dataset.door === 'sound') sound.start();
+        sound.click();
+        if (memory.claims.length === 4) { swap(threshold, $('#house'), enterHouse); }
+        else { swap(threshold, $('#ritual'), function () { showStage(0); }); }
+      });
+    });
+    inkIn(threshold);
+
+    /* ---------- Declarations ---------- */
+    var stages = [
+      { lead: 'Something has already ended.', opts: [
+        ['I am done explaining myself to people who have already decided.', 'explain'],
+        ['I am done being the strong one.', 'strong'],
+        ["I am done saying yes in a voice that isn't mine.", 'yes'] ] },
+      { lead: 'What you are keeping now.', opts: [
+        ['I am rebuilding the walls around my time.', 'time'],
+        ['I am coming back into my body.', 'body'],
+        ['I am keeping my peace, even when it disappoints someone.', 'peace'] ] },
+      { lead: 'Where it began.', opts: [
+        ['It began with my mother.', 'mother'],
+        ['It began when I learned to keep everyone comfortable.', 'comfort'],
+        ["I don't need to know where it began. It ends here.", 'ends'] ] },
+      { lead: 'What you want from this house.', opts: [
+        ['Somewhere to return to, month after month.', 'member'],
+        ['All of it, in one place, to keep.', 'velvet'],
+        ['A voice that speaks to my exact moment.', 'whisper'] ] }
+    ];
+    var claims = [], ritual = $('#ritual');
+    var HOLD = reduced ? 900 : 1400, RING = 113.1;
+
+    function showStage(n) {
+      setDepth(n / stages.length * 0.6);
+      $('#r-lead').textContent = stages[n].lead;
+      var list = $('#r-claims'); list.innerHTML = '';
+      stages[n].opts.forEach(function (o) {
+        var li = document.createElement('li');
+        li.innerHTML = '<button class="claim ink" type="button"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="track" cx="22" cy="22" r="18"/><circle class="fill" cx="22" cy="22" r="18"/></svg><span></span></button>';
+        var btn = li.querySelector('button');
+        btn.querySelector('span').textContent = o[0];
+        btn.setAttribute('aria-label', o[0] + ' Press and hold to claim.');
+        bindHold(btn, function () { claim(n, o); });
+        list.appendChild(li);
+      });
+    }
+
+    function bindHold(btn, done) {
+      var fill = btn.querySelector('.fill'), startT = 0, raf = 0, finished = false;
+      function frame(now) {
+        var p = Math.min(1, (now - startT) / HOLD);
+        fill.style.strokeDashoffset = RING * (1 - p);
+        if (p >= 1) { finished = true; btn.classList.remove('is-holding'); done(); return; }
+        raf = requestAnimationFrame(frame);
+      }
+      function begin(e) {
+        if (finished || startT) return;
+        if (e && e.type === 'pointerdown') { try { btn.setPointerCapture(e.pointerId); } catch (x) {} }
+        startT = performance.now(); btn.classList.add('is-holding'); raf = requestAnimationFrame(frame);
+      }
+      function end() {
+        if (finished) return;
+        cancelAnimationFrame(raf); startT = 0; btn.classList.remove('is-holding');
+        fill.style.transition = 'stroke-dashoffset 0.5s ease';
+        fill.style.strokeDashoffset = RING;
+        setTimeout(function () { fill.style.transition = ''; }, 500);
+      }
+      btn.addEventListener('pointerdown', begin);
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { btn.addEventListener(t, end); });
+      btn.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); begin(); } });
+      btn.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') end(); });
+      btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    }
+
+    function claim(n, o) {
+      sound.click(); sound.crackle();
+      claims[n] = { text: o[0], key: o[1] };
+      if (n + 1 < stages.length) {
+        ritual.querySelectorAll('.ink').forEach(function (el) { el.classList.add('dissolve'); });
+        setTimeout(function () {
+          ritual.querySelectorAll('.ink').forEach(function (el) { el.classList.remove('dissolve', 'is-in'); });
+          showStage(n + 1); inkIn(ritual);
+        }, reduced ? 0 : 1400);
+      } else {
+        memory.claims = claims; memory.room = roomFor(claims); remember();
+        swap(ritual, $('#reading'), showReading);
+      }
+    }
+    $('#r-skip').addEventListener('click', function () { sound.click(); swap(ritual, $('#house'), enterHouse); });
+
+    /* ---------- Reading ---------- */
+    var rooms = {
+      'sacred-no': ['The Sacred No', 'You have been paying for every no with an explanation. Begin with the ritual that lets it stand on its own.'],
+      'inner-daughter': ['The Inner Daughter', 'You were the strong one long before anyone asked if you could be. Begin where that started.'],
+      'velvet-room': ['The Velvet Room', 'You want the whole of it, kept somewhere you can return without asking. Begin there.'],
+      'membership': ['The room that changes', 'You want somewhere to come back to. Something new will be waiting each month.'],
+      'private': ['The private room', 'Your moment is specific. It deserves a ritual made only for it.']
+    };
+    function roomFor(c) {
+      var want = c[3] && c[3].key;
+      if (want === 'member') return 'membership';
+      if (want === 'whisper') return 'private';
+      if (want === 'velvet') return 'velvet-room';
+      return 'sacred-no';
+    }
+    function sideRoomFor(c) {
+      var keys = c.map(function (x) { return x && x.key; });
+      if (keys.indexOf('strong') > -1 || keys.indexOf('mother') > -1) return 'inner-daughter';
+      return 'sacred-no';
+    }
+    function showReading() {
+      setDepth(0.62);
+      var echoes = $('#echoes'); echoes.innerHTML = '';
+      memory.claims.forEach(function (c) {
+        var p = document.createElement('p'); p.className = 'echo ink'; p.textContent = c.text; echoes.appendChild(p);
+      });
+      var r = rooms[memory.room];
+      $('#verdict').textContent = 'Begin in ' + r[0] + '.';
+      $('#why').textContent = r[1];
+    }
+    $('#enter-house').addEventListener('click', function () { sound.click(); swap($('#reading'), $('#house'), enterHouse); });
+
+    /* ---------- The house ---------- */
+    function enterHouse() {
+      var marks = [];
+      if (memory.room) marks.push(memory.room);
+      if (memory.claims.length === 4) { var side = sideRoomFor(memory.claims); if (marks.indexOf(side) === -1) marks.push(side); }
+      marks.forEach(function (id) { var y = document.querySelector('#' + id + ' .yours'); if (y) y.hidden = false; });
+      (memory.seen || []).forEach(function (id) { var b = document.querySelector('#' + id + ' .been-here'); if (b) b.hidden = false; });
+
+      setupMidnight();
+
+      var roomsEls = document.querySelectorAll('.room');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          inkIn(en.target);
+          setDepth(parseFloat(en.target.dataset.depth));
+          if (memory.seen.indexOf(en.target.id) === -1) { memory.seen.push(en.target.id); remember(); }
+        });
+      }, { threshold: 0.35 });
+      roomsEls.forEach(function (r) { io.observe(r); });
+      inkIn($('#vestibule'));
+    }
+
+    /* ---------- Midnight room ---------- */
+    var lines = [
+      'No is a complete sentence. You may end it there.',
+      'You can be kind and still unavailable.',
+      'Let them be confused. Confusion is not an emergency.',
+      'Silence is also an answer.',
+      'The urge to explain is not an obligation to.',
+      'You may change your mind without a hearing.',
+      'Their discomfort is information, not instruction.',
+      'You can love her and still not pick up.',
+      'Tonight, nothing needs your fixing.',
+      'Leave the door closed. You know who is behind it.',
+      'The answer was no. It will still be no in the morning.',
+      'Rest is not something you earn by exhausting yourself first.',
+      'You do not have to set the table for every conversation.',
+      'You were never the backup plan.'
+    ];
+    function setupMidnight() {
+      var now = new Date(), h = now.getHours();
+      var forced = /[?&]midnight=1/.test(location.search);
+      if (forced || h >= 21 || h < 4) {
+        var d = new Date(now); if (h < 4) d.setDate(d.getDate() - 1);
+        var day = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+        $('#midnight-line').textContent = lines[day % lines.length];
+        $('#midnight-open').hidden = false; $('#midnight-locked').hidden = true;
+      }
+    }
+
+    /* ---------- Velvet Room console ---------- */
+    var excerpt = $('#excerpt'), listen = $('#listen'), state = $('#track-state');
+    listen.addEventListener('click', function () {
+      if (!sound.enabled()) sound.start();
+      sound.click();
+      var pressed = listen.getAttribute('aria-pressed') === 'true';
+      if (pressed) { excerpt.pause(); listen.setAttribute('aria-pressed', 'false'); listen.textContent = 'Listen'; state.textContent = 'Paused'; return; }
+      listen.setAttribute('aria-pressed', 'true'); listen.textContent = 'Stop'; state.textContent = 'Playing';
+      excerpt.play().catch(function () {
+        listen.setAttribute('aria-pressed', 'false'); listen.textContent = 'Listen'; state.textContent = 'Not here yet';
+      });
+    });
+    excerpt.addEventListener('ended', function () { listen.setAttribute('aria-pressed', 'false'); listen.textContent = 'Listen'; state.textContent = 'Ready'; });
+    excerpt.addEventListener('error', function () { state.textContent = 'Not here yet'; listen.setAttribute('aria-pressed', 'false'); listen.textContent = 'Listen'; });
+    $('#room-tone').addEventListener('input', function (e) { if (!sound.enabled()) sound.start(); sound.level(e.target.value / 100); });
+
+    /* ---------- Private request ---------- */
+    var req = $('#request'), form = $('#request-form'), q = 0, qs = form.querySelectorAll('.q'), err = $('#q-error'), opener = null;
+    $('#open-request').addEventListener('click', function (e) {
+      sound.click(); opener = e.currentTarget;
+      q = 0; qs.forEach(function (el, i) { el.hidden = i !== 0; });
+      $('#q-next').textContent = 'Continue'; err.textContent = '';
+      req.hidden = false; document.body.style.overflow = 'hidden';
+      inkIn(qs[0]); setTimeout(function () { $('#q-moment').focus(); }, reduced ? 0 : 900);
+    });
+    function closeRequest() { req.hidden = true; document.body.style.overflow = ''; if (opener) opener.focus(); }
+    $('#q-close').addEventListener('click', closeRequest);
+    req.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeRequest(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); err.textContent = '';
+      if (q === 0 && !$('#q-moment').value.trim()) { err.textContent = 'Write a few words about your moment to continue.'; return; }
+      if (q === 2) {
+        var em = $('#q-email').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = 'Enter an email address so the ritual can reach you.'; return; }
+        sound.click();
+        var body = 'My moment:\n' + $('#q-moment').value.trim() + '\n\nNever say:\n' + ($('#q-never').value.trim() || '(nothing)') + '\n\nSend it to:\n' + em;
+        window.location.href = 'mailto:hello@cherielinda.com?subject=' + encodeURIComponent('A private request') + '&body=' + encodeURIComponent(body);
+        return;
+      }
+      sound.click(); sound.crackle();
+      var cur = qs[q];
+      cur.querySelectorAll('.ink').forEach(function (el) { el.classList.add('dissolve'); });
+      setTimeout(function () {
+        cur.hidden = true; cur.querySelectorAll('.ink').forEach(function (el) { el.classList.remove('dissolve', 'is-in'); });
+        q += 1; qs[q].hidden = false;
+        if (q === 2) $('#q-next').textContent = 'Send my request';
+        inkIn(qs[q]);
+        setTimeout(function () { var f = qs[q].querySelector('textarea, input'); if (f) f.focus(); }, reduced ? 0 : 900);
+      }, reduced ? 0 : 1400);
+    });
+
+    /* ---------- Analytics ---------- */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-track]');
+      if (a && typeof gtag === 'function') gtag('event', 'click', { event_category: 'CTA', event_label: a.dataset.track });
+    });
+  })();
+  </script>
+</body>
+</html>
