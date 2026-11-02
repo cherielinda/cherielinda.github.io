@@ -78,6 +78,40 @@
     }
     .stage { position: relative; z-index: 1; }
 
+    /* Scenes: full-bleed film and stills that crossfade behind each moment */
+    .scenes { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .scene {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 2.8s ease;
+    }
+    .scene.is-on { opacity: var(--scene-o, 0.62); }
+    .scene[data-scene="smoke"] { --scene-o: 0.32; }
+    .scene[data-scene="midnight"] { --scene-o: 0.4; object-position: 50% 70%; }
+    .scenes::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(20,5,9,0.88) 0%, rgba(20,5,9,0.55) 45%, rgba(20,5,9,0.15) 100%),
+        linear-gradient(0deg, rgba(20,5,9,0.7) 0%, transparent 40%);
+    }
+
+    /* Framed images inside rooms */
+    .plate { margin: 0; }
+    .plate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .room-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: center;
+    }
+    .room-split.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .room-split.flip .plate { order: -1; }
+    .plate-tall { aspect-ratio: 3 / 4; }
+    .plate-wide { aspect-ratio: 16 / 9; max-width: 44rem; margin-bottom: 3rem; }
+    .plate-low { aspect-ratio: 5 / 4; }
+
     /* Ink: text bleeds into the page instead of sliding in */
     .ink { opacity: 0; filter: blur(7px); transition: opacity var(--fade) ease, filter calc(var(--fade) * 1.2) ease; }
     .ink.is-in { opacity: 1; filter: blur(0); }
@@ -170,7 +204,7 @@
       min-height: 100vh;
       min-height: 100svh;
       padding: 18vh var(--gutter) 10vh;
-      max-width: 62rem;
+      max-width: 72rem;
       margin: 0 auto;
     }
     .room-name {
@@ -270,6 +304,9 @@
     }
 
     @media (max-width: 720px) {
+      .room-split, .room-split.flip { grid-template-columns: 1fr; }
+      .room-split .plate { order: -1; max-width: 22rem; }
+      .scenes::after { background: linear-gradient(0deg, rgba(20,5,9,0.9) 0%, rgba(20,5,9,0.6) 60%, rgba(20,5,9,0.35) 100%); }
       .library { grid-template-columns: 1fr; }
       .library img { max-width: 12rem; }
       .room { padding-top: 14vh; }
@@ -295,6 +332,13 @@
     </svg>
   </div>
   <div class="vignette" aria-hidden="true"></div>
+  <div class="scenes" aria-hidden="true">
+    <video class="scene" data-scene="threshold" muted loop playsinline preload="auto" poster="media/threshold.jpg"><source src="media/threshold.mp4" type="video/mp4"></video>
+    <video class="scene" data-scene="smoke" muted loop playsinline preload="none" poster="media/smoke.jpg"><source src="media/smoke.mp4" type="video/mp4"></video>
+    <video class="scene" data-scene="inner-daughter" muted loop playsinline preload="none" poster="media/inner-daughter.jpg"><source src="media/inner-daughter.mp4" type="video/mp4"></video>
+    <video class="scene" data-scene="velvet" muted loop playsinline preload="none" poster="media/velvet.jpg"><source src="media/velvet.mp4" type="video/mp4"></video>
+    <img class="scene" data-scene="midnight" src="media/midnight.jpg" alt="" loading="lazy">
+  </div>
 
   <main class="stage">
 
@@ -328,13 +372,18 @@
     <!-- The house -->
     <div class="house" id="house" hidden>
 
-      <section class="room" id="vestibule" data-depth="0.05">
-        <h2 class="room-name ink">The vestibule</h2>
-        <p class="ink">Leave something at the door. Five phrases for when no feels too harsh and explaining feels like a debt. They're free.</p>
-        <a class="take ink" href="https://pensight.com/x/cherielinda/boundary-vault" data-track="boundary-vault">Take the five phrases</a>
+      <section class="room" id="vestibule" data-depth="0.05" data-scene="none">
+        <div class="room-split">
+          <div>
+            <h2 class="room-name ink">The vestibule</h2>
+            <p class="ink">Leave something at the door. Five phrases for when no feels too harsh and explaining feels like a debt. They're free.</p>
+            <a class="take ink" href="https://pensight.com/x/cherielinda/boundary-vault" data-track="boundary-vault">Take the five phrases</a>
+          </div>
+          <figure class="plate plate-low ink"><img src="media/vestibule.jpg" alt="A woman with her eyes closed, one hand resting on her chest" loading="lazy"></figure>
+        </div>
       </section>
 
-      <section class="room" id="library" data-depth="0.18">
+      <section class="room" id="library" data-depth="0.18" data-scene="none">
         <div class="library">
           <img class="ink" src="/book_cover.jpg" width="1600" height="2560" alt="Cover of I Don't Argue by Cherie Linda" loading="lazy">
           <div>
@@ -346,16 +395,21 @@
         </div>
       </section>
 
-      <section class="room" id="sacred-no" data-depth="0.32">
-        <p class="yours ink" hidden>This one is yours.</p>
-        <h2 class="room-name ink">The Sacred No</h2>
-        <p class="ink">For the yes you've been saying in someone else's voice. A guided audio practice, a ritual guide, and the words for no when no has always cost you something.</p>
-        <p class="price ink">$147</p>
-        <a class="take ink" href="https://pensight.com/x/cherielinda/the-sacred-no" data-track="product-sacred-no">Receive The Sacred No</a>
-        <p class="been-here ink" hidden>You've been here before.</p>
+      <section class="room" id="sacred-no" data-depth="0.32" data-scene="none">
+        <div class="room-split flip">
+          <figure class="plate plate-tall ink"><img src="media/sacred-no.jpg" alt="A woman in silhouette, in profile, lit in rose and amber" loading="lazy"></figure>
+          <div>
+            <p class="yours ink" hidden>This one is yours.</p>
+            <h2 class="room-name ink">The Sacred No</h2>
+            <p class="ink">For the yes you've been saying in someone else's voice. A guided audio practice, a ritual guide, and the words for no when no has always cost you something.</p>
+            <p class="price ink">$147</p>
+            <a class="take ink" href="https://pensight.com/x/cherielinda/the-sacred-no" data-track="product-sacred-no">Receive The Sacred No</a>
+            <p class="been-here ink" hidden>You've been here before.</p>
+          </div>
+        </div>
       </section>
 
-      <section class="room" id="inner-daughter" data-depth="0.44">
+      <section class="room" id="inner-daughter" data-depth="0.44" data-scene="inner-daughter">
         <p class="yours ink" hidden>This one is yours.</p>
         <h2 class="room-name ink">The Inner Daughter</h2>
         <p class="ink">For the one who became the adult too early. An audio journey called <em>You Were Always the Child</em>, a guided video, and a ritual guide for setting it down.</p>
@@ -364,7 +418,7 @@
         <p class="been-here ink" hidden>You've been here before.</p>
       </section>
 
-      <section class="room" id="velvet-room" data-depth="0.58">
+      <section class="room" id="velvet-room" data-depth="0.58" data-scene="velvet">
         <p class="yours ink" hidden>This one is yours.</p>
         <h2 class="room-name ink">The Velvet Room</h2>
         <p class="ink">Five audio rituals and five ritual videos, among them <em>The Inner No</em>, <em>The Sacred Closure</em>, and <em>Energy Alchemy</em>. Both ritual guides are inside. Everything, kept in one place.</p>
@@ -386,16 +440,21 @@
         <p class="been-here ink" hidden>You've been here before.</p>
       </section>
 
-      <section class="room" id="membership" data-depth="0.7">
-        <p class="yours ink" hidden>This one is yours.</p>
-        <h2 class="room-name ink">The room that changes</h2>
-        <p class="ink">Something new is left here each month, only for the women who hold a key. A new ritual, guides for resetting your body and your calendar, and two questions a month that I answer myself.</p>
-        <p class="price ink">$97 a month</p>
-        <a class="take ink" href="https://pensight.com/x/cherielinda" data-track="product-membership">Take a key</a>
-        <p class="been-here ink" hidden>You've been here before.</p>
+      <section class="room" id="membership" data-depth="0.7" data-scene="none">
+        <div class="room-split">
+          <div>
+            <p class="yours ink" hidden>This one is yours.</p>
+            <h2 class="room-name ink">The room that changes</h2>
+            <p class="ink">Something new is left here each month, only for the women who hold a key. A new ritual, guides for resetting your body and your calendar, and two questions a month that I answer myself.</p>
+            <p class="price ink">$97 a month</p>
+            <a class="take ink" href="https://pensight.com/x/cherielinda" data-track="product-membership">Take a key</a>
+            <p class="been-here ink" hidden>You've been here before.</p>
+          </div>
+          <figure class="plate plate-tall ink"><img src="media/membership.jpg" alt="A woman's profile in silhouette against warm light" loading="lazy"></figure>
+        </div>
       </section>
 
-      <section class="room" id="midnight" data-depth="0.84">
+      <section class="room" id="midnight" data-depth="0.84" data-scene="midnight">
         <h2 class="room-name ink">The midnight room</h2>
         <div id="midnight-open" hidden>
           <p class="quiet ink">Tonight's line.</p>
@@ -405,7 +464,8 @@
         <p class="locked ink" id="midnight-locked">This room opens after dark. Come back after nine.</p>
       </section>
 
-      <section class="room" id="private" data-depth="1">
+      <section class="room" id="private" data-depth="1" data-scene="none">
+        <figure class="plate plate-wide ink"><img src="media/private.jpg" alt="Close on a woman's lips and jaw in soft gold light" loading="lazy"></figure>
         <p class="yours ink" hidden>This one is yours.</p>
         <h2 class="room-name ink">The private room</h2>
         <p class="ink">Tell me the moment you're in. I'll record a ritual for it, five to ten minutes in my voice, and send it only to you.</p>
@@ -468,35 +528,70 @@
       sound.depth(d);
     }
 
-    /* ---------- Sound, synthesized, only after she chooses it ---------- */
+    /* ---------- Sound: a warm, breathing chord, only after she chooses it ---------- */
     var sound = (function () {
-      var ctx = null, master, filter, oscs = [], on = false, tone = 0.4;
+      var ctx = null, master, dry, wet, filter, verb, voices = [], on = false, tone = 0.4, chordIx = -1;
+      // Db major 9, Bb minor 9, Gb major 9, then Db over F: warm, unresolved, never dark
+      var chords = [
+        [138.59, 207.65, 261.63, 349.23, 311.13],
+        [116.54, 174.61, 207.65, 277.18, 261.63],
+        [92.50, 138.59, 174.61, 233.08, 207.65],
+        [87.31, 138.59, 207.65, 261.63, 349.23]
+      ];
+      function impulse(sec) {
+        var n = Math.floor(ctx.sampleRate * sec), buf = ctx.createBuffer(2, n, ctx.sampleRate);
+        for (var c = 0; c < 2; c++) { var d = buf.getChannelData(c); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6); }
+        return buf;
+      }
       function start() {
+        if (on) return;
         try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
         master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-        filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 900; filter.Q.value = 0.7; filter.connect(master);
-        [[55, 'sine', 0.5], [82.6, 'triangle', 0.18], [110.4, 'sine', 0.12]].forEach(function (o) {
-          var osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = o[1]; osc.frequency.value = o[0]; g.gain.value = o[2];
-          osc.connect(g); g.connect(filter); osc.start(); oscs.push(osc);
+        verb = ctx.createConvolver(); verb.buffer = impulse(4.5);
+        wet = ctx.createGain(); wet.gain.value = 0.55; verb.connect(wet); wet.connect(master);
+        dry = ctx.createGain(); dry.gain.value = 0.6; dry.connect(master);
+        filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 1100; filter.Q.value = 0.4;
+        filter.connect(dry); filter.connect(verb);
+        // each chord tone is a pair of softly detuned voices, like a slow chorus
+        chords[0].forEach(function (f, i) {
+          var g = ctx.createGain(); g.gain.value = i === 0 ? 0.16 : 0.09; g.connect(filter);
+          var pair = [-5, 5].map(function (cents, k) {
+            var o = ctx.createOscillator(); o.type = k ? 'triangle' : 'sine';
+            o.frequency.value = f; o.detune.value = cents; o.connect(g); o.start(); return o;
+          });
+          voices.push(pair);
         });
-        // brown-noise room tone
-        var len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), data = buf.getChannelData(0), last = 0;
-        for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; data[i] = last * 3; }
-        var noise = ctx.createBufferSource(), ng = ctx.createGain();
-        noise.buffer = buf; noise.loop = true; ng.gain.value = 0.35; noise.connect(ng); ng.connect(filter); noise.start();
-        // slow breathing on the filter
-        var lfo = ctx.createOscillator(), lg = ctx.createGain();
-        lfo.frequency.value = 0.07; lg.gain.value = 120; lfo.connect(lg); lg.connect(filter.frequency); lfo.start();
+        chordIx = 0;
+        // breath: the whole chord swells and settles about every twelve seconds
+        var breath = ctx.createOscillator(), bg = ctx.createGain();
+        breath.frequency.value = 0.083; bg.gain.value = 260; breath.connect(bg); bg.connect(filter.frequency); breath.start();
+        var swell = ctx.createOscillator(), sg = ctx.createGain();
+        swell.frequency.value = 0.083; sg.gain.value = 0.18; swell.connect(sg); sg.connect(dry.gain); swell.start();
         on = true; setLevel();
+        shimmer();
       }
-      function setLevel() { if (on) master.gain.setTargetAtTime(0.16 * tone, ctx.currentTime, 1.5); }
-      function burst(freq, q, dur, gain, type) {
-        var n = Math.floor(ctx.sampleRate * dur), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
-        for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 6);
-        var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-        s.buffer = b; f.type = type || 'bandpass'; f.frequency.value = freq; f.Q.value = q; g.gain.value = gain;
-        s.connect(f); f.connect(g); g.connect(ctx.destination); s.start();
+      function setLevel() { if (on) master.gain.setTargetAtTime(0.5 * tone, ctx.currentTime, 2); }
+      function noise(sec) {
+        var n = Math.floor(ctx.sampleRate * sec), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+        for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+        var src = ctx.createBufferSource(); src.buffer = b; return src;
+      }
+      // a soft electric-piano note, blooming into the room
+      function bloom(freq, level, delay) {
+        if (!on) return;
+        var t = ctx.currentTime + (delay || 0);
+        var car = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain(), amp = ctx.createGain();
+        car.frequency.value = freq; mod.frequency.value = freq;
+        mg.gain.setValueAtTime(freq * 1.4, t); mg.gain.exponentialRampToValueAtTime(freq * 0.05, t + 1.6);
+        amp.gain.setValueAtTime(0.0001, t); amp.gain.exponentialRampToValueAtTime(level || 0.08, t + 0.05); amp.gain.exponentialRampToValueAtTime(0.0001, t + 4.5);
+        mod.connect(mg); mg.connect(car.frequency); car.connect(amp); amp.connect(verb); amp.connect(dry);
+        car.start(t); mod.start(t); car.stop(t + 4.6); mod.stop(t + 4.6);
+      }
+      function shimmer() {
+        if (!on) return;
+        var c = chords[Math.max(chordIx, 0)];
+        bloom(c[2 + Math.floor(Math.random() * 3)] * 2, 0.025);
+        setTimeout(shimmer, 9000 + Math.random() * 9000);
       }
       return {
         start: start,
@@ -504,27 +599,50 @@
         level: function (v) { tone = v; setLevel(); },
         depth: function (d) {
           if (!on) return;
-          filter.frequency.setTargetAtTime(900 - d * 620, ctx.currentTime, 2);
-          oscs.forEach(function (o, i) { o.detune.setTargetAtTime(-d * 300 - i * 4, ctx.currentTime, 3); });
+          var ix = d < 0.25 ? 0 : d < 0.5 ? 1 : d < 0.75 ? 2 : 3;
+          // deeper in, the room gets warmer and closer, not darker
+          filter.frequency.setTargetAtTime(1100 - d * 350, ctx.currentTime, 2.5);
+          wet.gain.setTargetAtTime(0.55 + d * 0.25, ctx.currentTime, 2.5);
+          if (ix === chordIx) return;
+          chordIx = ix;
+          voices.forEach(function (pair, i) { pair.forEach(function (o) { o.frequency.setTargetAtTime(chords[ix][i], ctx.currentTime, 1.6); }); });
         },
-        // the heavy snap of an old receiver key
-        click: function () {
+        // a fingertip on felt
+        touch: function () {
           if (!on) return;
-          burst(2600, 3, 0.012, 0.5);
-          var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
-          o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.09);
-          g.gain.setValueAtTime(0.35, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
-          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.15);
+          var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(170, t + 0.1);
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+          o.connect(g); g.connect(dry); g.connect(verb); o.start(t); o.stop(t + 0.25);
         },
-        // a needle settling before the next thought
-        crackle: function () {
+        // silk drawn across the room between thoughts
+        silk: function () {
           if (!on) return;
-          for (var i = 0; i < 14; i++) {
-            setTimeout(function () { burst(3800 + Math.random() * 2000, 1, 0.004, 0.08 + Math.random() * 0.12, 'highpass'); }, Math.random() * 1100);
-          }
+          var t = ctx.currentTime, src = noise(1.8), f = ctx.createBiquadFilter(), g = ctx.createGain();
+          f.type = 'bandpass'; f.Q.value = 1.2;
+          f.frequency.setValueAtTime(2400, t); f.frequency.exponentialRampToValueAtTime(600, t + 1.6);
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
+          src.connect(f); f.connect(g); g.connect(verb); g.connect(dry); src.start(t);
+        },
+        // claiming a declaration: two notes of the current chord, a breath apart
+        claim: function () {
+          if (!on) return;
+          var c = chords[Math.max(chordIx, 0)];
+          bloom(c[1] * 2, 0.07); bloom(c[3] * 2, 0.05, 0.28);
         }
       };
     })();
+
+    /* ---------- Scenes ---------- */
+    function setScene(name) {
+      document.querySelectorAll('.scene').forEach(function (el) {
+        var on = el.dataset.scene === name;
+        el.classList.toggle('is-on', on);
+        if (el.tagName !== 'VIDEO') return;
+        if (on && !reduced) { el.preload = 'auto'; var pr = el.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else if (!on) { setTimeout(function () { if (!el.classList.contains('is-on')) el.pause(); }, 3000); }
+      });
+    }
 
     /* ---------- Ink reveals ---------- */
     function inkIn(scope) {
@@ -560,11 +678,12 @@
     document.querySelectorAll('[data-door]').forEach(function (b) {
       b.addEventListener('click', function () {
         if (b.dataset.door === 'sound') sound.start();
-        sound.click();
+        sound.touch(); sound.silk();
         if (memory.claims.length === 4) { swap(threshold, $('#house'), enterHouse); }
         else { swap(threshold, $('#ritual'), function () { showStage(0); }); }
       });
     });
+    setScene('threshold');
     inkIn(threshold);
 
     /* ---------- Declarations ---------- */
@@ -590,6 +709,7 @@
     var HOLD = reduced ? 900 : 1400, RING = 113.1;
 
     function showStage(n) {
+      setScene('smoke');
       setDepth(n / stages.length * 0.6);
       $('#r-lead').textContent = stages[n].lead;
       var list = $('#r-claims'); list.innerHTML = '';
@@ -632,7 +752,7 @@
     }
 
     function claim(n, o) {
-      sound.click(); sound.crackle();
+      sound.claim(); sound.silk();
       claims[n] = { text: o[0], key: o[1] };
       if (n + 1 < stages.length) {
         ritual.querySelectorAll('.ink').forEach(function (el) { el.classList.add('dissolve'); });
@@ -645,7 +765,7 @@
         swap(ritual, $('#reading'), showReading);
       }
     }
-    $('#r-skip').addEventListener('click', function () { sound.click(); swap(ritual, $('#house'), enterHouse); });
+    $('#r-skip').addEventListener('click', function () { sound.touch(); swap(ritual, $('#house'), enterHouse); });
 
     /* ---------- Reading ---------- */
     var rooms = {
@@ -677,7 +797,7 @@
       $('#verdict').textContent = 'Begin in ' + r[0] + '.';
       $('#why').textContent = r[1];
     }
-    $('#enter-house').addEventListener('click', function () { sound.click(); swap($('#reading'), $('#house'), enterHouse); });
+    $('#enter-house').addEventListener('click', function () { sound.touch(); sound.silk(); swap($('#reading'), $('#house'), enterHouse); });
 
     /* ---------- The house ---------- */
     function enterHouse() {
@@ -695,6 +815,7 @@
           if (!en.isIntersecting) return;
           inkIn(en.target);
           setDepth(parseFloat(en.target.dataset.depth));
+          setScene(en.target.dataset.scene || 'none');
           if (memory.seen.indexOf(en.target.id) === -1) { memory.seen.push(en.target.id); remember(); }
         });
       }, { threshold: 0.35 });
@@ -734,7 +855,7 @@
     var excerpt = $('#excerpt'), listen = $('#listen'), state = $('#track-state');
     listen.addEventListener('click', function () {
       if (!sound.enabled()) sound.start();
-      sound.click();
+      sound.touch();
       var pressed = listen.getAttribute('aria-pressed') === 'true';
       if (pressed) { excerpt.pause(); listen.setAttribute('aria-pressed', 'false'); listen.textContent = 'Listen'; state.textContent = 'Paused'; return; }
       listen.setAttribute('aria-pressed', 'true'); listen.textContent = 'Stop'; state.textContent = 'Playing';
@@ -749,7 +870,7 @@
     /* ---------- Private request ---------- */
     var req = $('#request'), form = $('#request-form'), q = 0, qs = form.querySelectorAll('.q'), err = $('#q-error'), opener = null;
     $('#open-request').addEventListener('click', function (e) {
-      sound.click(); opener = e.currentTarget;
+      sound.touch(); sound.silk(); opener = e.currentTarget;
       q = 0; qs.forEach(function (el, i) { el.hidden = i !== 0; });
       $('#q-next').textContent = 'Continue'; err.textContent = '';
       req.hidden = false; document.body.style.overflow = 'hidden';
@@ -764,12 +885,12 @@
       if (q === 2) {
         var em = $('#q-email').value.trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = 'Enter an email address so the ritual can reach you.'; return; }
-        sound.click();
+        sound.claim();
         var body = 'My moment:\n' + $('#q-moment').value.trim() + '\n\nNever say:\n' + ($('#q-never').value.trim() || '(nothing)') + '\n\nSend it to:\n' + em;
         window.location.href = 'mailto:hello@cherielinda.com?subject=' + encodeURIComponent('A private request') + '&body=' + encodeURIComponent(body);
         return;
       }
-      sound.click(); sound.crackle();
+      sound.touch(); sound.silk();
       var cur = qs[q];
       cur.querySelectorAll('.ink').forEach(function (el) { el.classList.add('dissolve'); });
       setTimeout(function () {
