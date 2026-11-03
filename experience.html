@@ -584,16 +584,13 @@
       sound.depth(d);
     }
 
-    /* ---------- Sound: a warm, breathing chord, only after she chooses it ---------- */
+    /* ---------- Sound: "Velvet After Midnight", only after she chooses it ---------- */
     var sound = (function () {
-      var ctx = null, master, dry, wet, filter, verb, voices = [], on = false, muted = false, ducked = false, tone = 0.4, chordIx = -1;
-      // Db major 9, Bb minor 9, Gb major 9, then Db over F: warm, unresolved, never dark
-      var chords = [
-        [138.59, 207.65, 261.63, 349.23, 311.13],
-        [116.54, 174.61, 207.65, 277.18, 261.63],
-        [92.50, 138.59, 174.61, 233.08, 207.65],
-        [87.31, 138.59, 207.65, 261.63, 349.23]
-      ];
+      var ctx = null, master, bed, warmth, fx, verb, on = false, muted = false, ducked = false, tone = 0.4;
+      // the bed loops 96 s; the file carries half a second of padding on each side for a seamless wrap
+      var BED_URL = 'audio/velvet-after-midnight.mp3', PAD = 0.5, LOOP = 96;
+      // E major 9, the key of the bed, so every note the page plays sits inside the music
+      var chord = [164.81, 246.94, 311.13, 415.30, 369.99];
       function impulse(sec) {
         var n = Math.floor(ctx.sampleRate * sec), buf = ctx.createBuffer(2, n, ctx.sampleRate);
         for (var c = 0; c < 2; c++) { var d = buf.getChannelData(c); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6); }
@@ -603,28 +600,25 @@
         if (on) return;
         try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
         master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-        verb = ctx.createConvolver(); verb.buffer = impulse(4.5);
-        wet = ctx.createGain(); wet.gain.value = 0.55; verb.connect(wet); wet.connect(master);
-        dry = ctx.createGain(); dry.gain.value = 0.6; dry.connect(master);
-        filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 1100; filter.Q.value = 0.4;
-        filter.connect(dry); filter.connect(verb);
-        // each chord tone is a pair of softly detuned voices, like a slow chorus
-        chords[0].forEach(function (f, i) {
-          var g = ctx.createGain(); g.gain.value = i === 0 ? 0.16 : 0.09; g.connect(filter);
-          var pair = [-5, 5].map(function (cents, k) {
-            var o = ctx.createOscillator(); o.type = k ? 'triangle' : 'sine';
-            o.frequency.value = f; o.detune.value = cents; o.connect(g); o.start(); return o;
-          });
-          voices.push(pair);
-        });
-        chordIx = 0;
-        // breath: the whole chord swells and settles about every twelve seconds
-        var breath = ctx.createOscillator(), bg = ctx.createGain();
-        breath.frequency.value = 0.083; bg.gain.value = 260; breath.connect(bg); bg.connect(filter.frequency); breath.start();
-        var swell = ctx.createOscillator(), sg = ctx.createGain();
-        swell.frequency.value = 0.083; sg.gain.value = 0.18; swell.connect(sg); sg.connect(dry.gain); swell.start();
+        // the music bed, through a gentle low-pass that closes as she goes deeper
+        warmth = ctx.createBiquadFilter(); warmth.type = 'lowpass'; warmth.frequency.value = 12000; warmth.Q.value = 0.5;
+        bed = ctx.createGain(); bed.gain.value = 0; bed.connect(warmth); warmth.connect(master);
+        // the page's own touches, with a little room around them
+        verb = ctx.createConvolver(); verb.buffer = impulse(3.5);
+        fx = ctx.createGain(); fx.gain.value = 1; fx.connect(master);
+        var wet = ctx.createGain(); wet.gain.value = 0.45; verb.connect(wet); wet.connect(master);
         on = true; setLevel();
-        shimmer();
+        fetch(BED_URL).then(function (r) { return r.arrayBuffer(); })
+          .then(function (data) { return new Promise(function (res, rej) { ctx.decodeAudioData(data, res, rej); }); })
+          .then(function (buf) {
+            var src = ctx.createBufferSource();
+            src.buffer = buf; src.loop = true;
+            src.loopStart = PAD; src.loopEnd = Math.min(PAD + LOOP, buf.duration);
+            src.connect(bed); src.start(0, PAD);
+            bed.gain.setTargetAtTime(0.7, ctx.currentTime, 1.2);
+          })
+          .catch(function () { /* without the bed, the page's touches still play */ });
+        setTimeout(shimmer, 12000);
       }
       function setLevel() { if (on) master.gain.setTargetAtTime(muted ? 0 : 0.5 * tone * (ducked ? 0.18 : 1), ctx.currentTime, muted ? 0.35 : (ducked ? 0.6 : 1.5)); }
       function noise(sec) {
@@ -640,14 +634,13 @@
         car.frequency.value = freq; mod.frequency.value = freq;
         mg.gain.setValueAtTime(freq * 1.4, t); mg.gain.exponentialRampToValueAtTime(freq * 0.05, t + 1.6);
         amp.gain.setValueAtTime(0.0001, t); amp.gain.exponentialRampToValueAtTime(level || 0.08, t + 0.05); amp.gain.exponentialRampToValueAtTime(0.0001, t + 4.5);
-        mod.connect(mg); mg.connect(car.frequency); car.connect(amp); amp.connect(verb); amp.connect(dry);
+        mod.connect(mg); mg.connect(car.frequency); car.connect(amp); amp.connect(verb); amp.connect(fx);
         car.start(t); mod.start(t); car.stop(t + 4.6); mod.stop(t + 4.6);
       }
       function shimmer() {
         if (!on) return;
-        var c = chords[Math.max(chordIx, 0)];
-        bloom(c[2 + Math.floor(Math.random() * 3)] * 2, 0.025);
-        setTimeout(shimmer, 9000 + Math.random() * 9000);
+        bloom(chord[2 + Math.floor(Math.random() * 3)] * 2, 0.02);
+        setTimeout(shimmer, 14000 + Math.random() * 12000);
       }
       return {
         start: start,
@@ -661,15 +654,10 @@
           setLevel();
         },
         level: function (v) { tone = v; setLevel(); },
+        // deeper in, the music grows warmer and closer, never darker
         depth: function (d) {
           if (!on) return;
-          var ix = d < 0.25 ? 0 : d < 0.5 ? 1 : d < 0.75 ? 2 : 3;
-          // deeper in, the room gets warmer and closer, not darker
-          filter.frequency.setTargetAtTime(1100 - d * 350, ctx.currentTime, 2.5);
-          wet.gain.setTargetAtTime(0.55 + d * 0.25, ctx.currentTime, 2.5);
-          if (ix === chordIx) return;
-          chordIx = ix;
-          voices.forEach(function (pair, i) { pair.forEach(function (o) { o.frequency.setTargetAtTime(chords[ix][i], ctx.currentTime, 1.6); }); });
+          warmth.frequency.setTargetAtTime(12000 - d * 8500, ctx.currentTime, 2.5);
         },
         // a fingertip on felt
         touch: function () {
@@ -677,7 +665,7 @@
           var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
           o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(170, t + 0.1);
           g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-          o.connect(g); g.connect(dry); g.connect(verb); o.start(t); o.stop(t + 0.25);
+          o.connect(g); g.connect(fx); g.connect(verb); o.start(t); o.stop(t + 0.25);
         },
         // silk drawn across the room between thoughts
         silk: function () {
@@ -686,13 +674,12 @@
           f.type = 'bandpass'; f.Q.value = 1.2;
           f.frequency.setValueAtTime(2400, t); f.frequency.exponentialRampToValueAtTime(600, t + 1.6);
           g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
-          src.connect(f); f.connect(g); g.connect(verb); g.connect(dry); src.start(t);
+          src.connect(f); f.connect(g); g.connect(verb); g.connect(fx); src.start(t);
         },
-        // claiming a declaration: two notes of the current chord, a breath apart
+        // claiming a declaration: two notes of the chord, a breath apart
         claim: function () {
           if (!on) return;
-          var c = chords[Math.max(chordIx, 0)];
-          bloom(c[1] * 2, 0.07); bloom(c[3] * 2, 0.05, 0.28);
+          bloom(chord[1] * 2, 0.07); bloom(chord[3] * 2, 0.05, 0.28);
         }
       };
     })();
