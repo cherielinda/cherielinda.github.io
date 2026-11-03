@@ -89,7 +89,6 @@
     }
     .scene.is-on { opacity: var(--scene-o, 0.9); }
     .scene[data-scene="smoke"] { --scene-o: 0.5; }
-    .scene[data-scene="midnight"] { --scene-o: 0.65; object-position: 50% 70%; }
     .scenes::after {
       content: ""; position: absolute; inset: 0;
       background:
@@ -367,7 +366,6 @@
     <video class="scene" data-scene="smoke" muted loop playsinline preload="none" poster="media/smoke.jpg"><source src="media/smoke.mp4" type="video/mp4"></video>
     <video class="scene" data-scene="inner-daughter" muted loop playsinline preload="none" poster="media/inner-daughter.jpg"><source src="media/inner-daughter.mp4" type="video/mp4"></video>
     <video class="scene" data-scene="velvet" muted loop playsinline preload="none" poster="media/velvet.jpg"><source src="media/velvet.mp4" type="video/mp4"></video>
-    <img class="scene" data-scene="midnight" src="media/midnight.jpg" alt="" loading="lazy">
   </div>
 
   <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" hidden>
@@ -489,7 +487,7 @@
         </div>
       </section>
 
-      <section class="room" id="midnight" data-depth="0.84" data-scene="midnight">
+      <section class="room" id="midnight" data-depth="0.84" data-scene="none">
         <h2 class="room-name ink">The midnight room</h2>
         <div id="midnight-open" hidden>
           <p class="quiet ink">Tonight's line.</p>
