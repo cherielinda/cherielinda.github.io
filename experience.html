@@ -475,7 +475,7 @@
             </div>
           </div>
         </div>
-        <audio id="excerpt" preload="none" src="audio/velvet-excerpt.mp3"></audio>
+        <audio id="excerpt" preload="metadata" src="audio/velvet-excerpt.mp3"></audio>
 
         <p class="price ink">$497</p>
         <a class="take ink" href="https://pensight.com/x/cherielinda/the-velvet-room" data-track="product-velvet-room">Enter The Velvet Room</a>
@@ -585,7 +585,7 @@
 
     /* ---------- Sound: a warm, breathing chord, only after she chooses it ---------- */
     var sound = (function () {
-      var ctx = null, master, dry, wet, filter, verb, voices = [], on = false, muted = false, tone = 0.4, chordIx = -1;
+      var ctx = null, master, dry, wet, filter, verb, voices = [], on = false, muted = false, ducked = false, tone = 0.4, chordIx = -1;
       // Db major 9, Bb minor 9, Gb major 9, then Db over F: warm, unresolved, never dark
       var chords = [
         [138.59, 207.65, 261.63, 349.23, 311.13],
@@ -625,7 +625,7 @@
         on = true; setLevel();
         shimmer();
       }
-      function setLevel() { if (on) master.gain.setTargetAtTime(muted ? 0 : 0.5 * tone, ctx.currentTime, muted ? 0.35 : 1.5); }
+      function setLevel() { if (on) master.gain.setTargetAtTime(muted ? 0 : 0.5 * tone * (ducked ? 0.18 : 1), ctx.currentTime, muted ? 0.35 : (ducked ? 0.6 : 1.5)); }
       function noise(sec) {
         var n = Math.floor(ctx.sampleRate * sec), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
         for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
@@ -652,6 +652,8 @@
         start: start,
         enabled: function () { return on; },
         audible: function () { return on && !muted; },
+        // the room hushes while her voice speaks
+        duck: function (d) { ducked = d; setLevel(); },
         mute: function (m) {
           muted = m;
           if (on && ctx.state === 'suspended' && !m) ctx.resume();
@@ -946,18 +948,24 @@
 
     /* ---------- Velvet Room console ---------- */
     var excerpt = $('#excerpt'), listen = $('#listen'), state = $('#track-state');
+    function clock(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+    function setKey(playing, label) {
+      listen.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      listen.textContent = playing ? 'Pause' : 'Listen';
+      if (label) state.textContent = label;
+      sound.duck(playing);
+    }
     listen.addEventListener('click', function () {
-      if (!sound.enabled()) sound.start();
       sound.touch();
-      var pressed = listen.getAttribute('aria-pressed') === 'true';
-      if (pressed) { excerpt.pause(); listen.setAttribute('aria-pressed', 'false'); listen.textContent = 'Listen'; state.textContent = 'Paused'; return; }
-      listen.setAttribute('aria-pressed', 'true'); listen.textContent = 'Stop'; state.textContent = 'Playing';
-      excerpt.play().catch(function () {
-        listen.setAttribute('aria-pressed', 'false'); listen.textContent = 'Listen'; state.textContent = 'Not here yet';
-      });
+      if (listen.getAttribute('aria-pressed') === 'true') { excerpt.pause(); setKey(false, 'Paused at ' + clock(excerpt.currentTime)); return; }
+      setKey(true, 'Playing');
+      excerpt.play().catch(function () { setKey(false, 'Could not play'); });
     });
-    excerpt.addEventListener('ended', function () { listen.setAttribute('aria-pressed', 'false'); listen.textContent = 'Listen'; state.textContent = 'Ready'; });
-    excerpt.addEventListener('error', function () { state.textContent = 'Not here yet'; listen.setAttribute('aria-pressed', 'false'); listen.textContent = 'Listen'; });
+    excerpt.addEventListener('timeupdate', function () {
+      if (listen.getAttribute('aria-pressed') === 'true') state.textContent = clock(excerpt.currentTime) + ' / ' + clock(excerpt.duration);
+    });
+    excerpt.addEventListener('ended', function () { excerpt.currentTime = 0; setKey(false, 'Ready'); });
+    excerpt.addEventListener('error', function () { setKey(false, 'Could not load'); });
     $('#room-tone').addEventListener('input', function (e) { if (!sound.enabled()) sound.start(); sound.level(e.target.value / 100); });
 
     /* ---------- Private request ---------- */
