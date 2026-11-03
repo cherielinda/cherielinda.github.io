@@ -257,6 +257,16 @@
     .room .quiet { color: var(--powder-soft); font-size: 1rem; }
     .yours { font-style: italic; color: var(--candle); margin: 0 0 1.5rem; font-size: 1.0625rem; }
     .price { font-variant-numeric: lining-nums; color: var(--powder-soft); }
+    /* Plain terms beneath the invitation: what she receives, the price, what happens next */
+    .terms {
+      display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1.25rem;
+      margin: 1.75rem 0 1.25rem; padding-top: 1rem; max-width: 34rem;
+      border-top: 1px solid rgba(242, 230, 225, 0.18);
+      font-size: 1rem; line-height: 1.5;
+    }
+    .terms dt { color: var(--powder-soft); font-style: italic; }
+    .terms dd { margin: 0; font-variant-numeric: lining-nums; }
+    .door-alt { margin: 2rem 0 0; }
     .take {
       display: inline-block; margin-top: 1rem;
       font-size: 1.125rem;
@@ -352,6 +362,7 @@
         <button class="door" data-door="sound">Enter with sound</button>
         <button class="door" data-door="silence">Enter in silence</button>
       </div>
+      <p class="door-alt ink"><button class="door door-quiet" type="button" id="to-rooms">Or go straight to the rooms</button></p>
     </section>
 
     <!-- Declarations -->
@@ -378,6 +389,7 @@
           <div>
             <h2 class="room-name ink">The vestibule</h2>
             <p class="ink">Leave something at the door. Five phrases for when no feels too harsh and explaining feels like a debt. They're free.</p>
+            <dl class="terms ink"><dt>Inside</dt><dd>Five short phrases, as a PDF</dd><dt>Price</dt><dd>Free</dd><dt>Next</dt><dd>Opens Pensight, where you download it</dd></dl>
             <a class="take ink" href="https://pensight.com/x/cherielinda/boundary-vault" data-track="boundary-vault">Take the five phrases</a>
           </div>
           <figure class="plate plate-tall plate-arch ink"><img style="object-position: 64% 30%" src="media/vestibule.jpg" alt="A woman with her eyes closed, one hand resting on her chest" loading="lazy"></figure>
@@ -391,6 +403,7 @@
             <h2 class="room-name ink">The library</h2>
             <p class="ink"><em>I Don't Argue.</em> For women who are done explaining themselves.</p>
             <p class="ink">You don't owe anyone a closing argument. Everything else in this house begins here.</p>
+            <dl class="terms ink"><dt>Format</dt><dd>Kindle ebook</dd><dt>Next</dt><dd>Opens Amazon</dd></dl>
             <a class="take ink" href="https://www.amazon.com/Dont-Argue-Women-Explaining-Themselves-ebook/dp/B0FXT4JXV8" data-track="product-book">Read it on Kindle</a>
           </div>
         </div>
@@ -403,7 +416,7 @@
             <p class="yours ink" hidden>This one is yours.</p>
             <h2 class="room-name ink">The Sacred No</h2>
             <p class="ink">For the yes you've been saying in someone else's voice. A guided audio practice, a ritual guide, and the words for no when no has always cost you something.</p>
-            <p class="price ink">$147</p>
+            <dl class="terms ink"><dt>Inside</dt><dd>A ritual guide (PDF), a guided audio practice (MP3), journal prompts and boundary affirmations</dd><dt>Price</dt><dd>$147, once</dd><dt>Next</dt><dd>Instant download from Pensight</dd></dl>
             <a class="take ink" href="https://pensight.com/x/cherielinda/the-sacred-no" data-track="product-sacred-no">Receive The Sacred No</a>
             <p class="been-here ink" hidden>You've been here before.</p>
           </div>
@@ -414,7 +427,7 @@
         <p class="yours ink" hidden>This one is yours.</p>
         <h2 class="room-name ink">The Inner Daughter</h2>
         <p class="ink">For the one who became the adult too early. An audio journey called <em>You Were Always the Child</em>, a guided video, and a ritual guide for setting it down.</p>
-        <p class="price ink">$297</p>
+        <dl class="terms ink"><dt>Inside</dt><dd>A ritual guide (PDF) with prompts for release and reparenting, a captioned guided video, and the audio journey <em>You Were Always the Child</em> (MP3)</dd><dt>Price</dt><dd>$297, once</dd><dt>Next</dt><dd>Instant download from Pensight</dd></dl>
         <a class="take ink" href="https://pensight.com/x/cherielinda/inner-daughter" data-track="product-inner-daughter">Receive The Inner Daughter</a>
         <p class="been-here ink" hidden>You've been here before.</p>
       </section>
@@ -424,7 +437,7 @@
         <h2 class="room-name ink">The Velvet Room</h2>
         <p class="ink">Five audio rituals and five ritual videos, among them <em>The Inner No</em>, <em>The Sacred Closure</em>, and <em>Energy Alchemy</em>. Both ritual guides are inside. Everything, kept in one place.</p>
 
-        <p class="price ink">$497</p>
+        <dl class="terms ink"><dt>Inside</dt><dd>Five audio rituals (MP3), five ritual videos (MP4), and both ritual guides (PDF)</dd><dt>Price</dt><dd>$497, once. The two guides alone are $444.</dd><dt>Next</dt><dd>Delivered through Pensight</dd></dl>
         <a class="take ink" href="https://pensight.com/x/cherielinda/the-velvet-room" data-track="product-velvet-room">Enter The Velvet Room</a>
         <p class="been-here ink" hidden>You've been here before.</p>
       </section>
@@ -435,7 +448,7 @@
             <p class="yours ink" hidden>This one is yours.</p>
             <h2 class="room-name ink">The room that changes</h2>
             <p class="ink">Something new is left here each month, only for the women who hold a key. A new ritual, guides for resetting your body and your calendar, and two questions a month that I answer myself.</p>
-            <p class="price ink">$97 a month</p>
+            <dl class="terms ink"><dt>Inside</dt><dd>A new members-only audio ritual each month, guides for your body and your calendar, two questions a month answered directly, private drops and early access</dd><dt>Price</dt><dd>$97 a month, renewing monthly</dd><dt>Next</dt><dd>Join on Pensight</dd></dl>
             <a class="take ink" href="https://pensight.com/x/cherielinda" data-track="product-membership">Take a key</a>
             <p class="been-here ink" hidden>You've been here before.</p>
           </div>
@@ -460,7 +473,7 @@
             <p class="yours ink" hidden>This one is yours.</p>
             <h2 class="room-name ink">The private room</h2>
             <p class="ink">Tell me the moment you're in. I'll record a ritual for it, five to ten minutes in my voice, and send it only to you.</p>
-            <p class="price ink">$697, by request</p>
+            <dl class="terms ink"><dt>Inside</dt><dd>One audio ritual, five to ten minutes, made for your moment</dd><dt>Price</dt><dd>$697</dd><dt>Next</dt><dd>Send a short request here. Your ritual arrives by email within a few days.</dd></dl>
             <button class="press ink" id="open-request">Make a request</button>
           </div>
         </div>
@@ -530,30 +543,45 @@
       sound.depth(d);
     }
 
-    /* ---------- Sound: "Velvet After Midnight", only after she chooses it ---------- */
+    /* ---------- Sound: a room tone, only after she chooses it ---------- */
+    // One house, not eight soundtracks: a single room tone that shifts slightly from room to room.
     var sound = (function () {
-      var ctx = null, master, bed, warmth, fx, verb, on = false, muted = false, ducked = false, tone = 0.4;
-      // the bed loops 96 s; the file carries half a second of padding on each side for a seamless wrap
-      var BED_URL = 'audio/velvet-after-midnight.mp3', PAD = 0.5, LOOP = 96;
-      // E major 9, the key of the bed, so every note the page plays sits inside the music
+      var ctx = null, master, bed, warmth, room, verb, on = false, muted = false, ducked = false, tone = 0.4;
+      // Which room tone to use: 'chord' (a warm held E major chord) or 'air' (room air only, no pitch)
+      var BED = 'chord';
+      var BED_URL = 'audio/room-tone-' + BED + '.mp3', PAD = 0.5, LOOP = 64, BASE = 0.6;
+      // E major: used once, for the two notes when the reading appears
       var chord = [164.81, 246.94, 311.13, 415.30, 369.99];
+      // per room: level, how much top end is let through, and how often a candle ticks
+      var ROOMS = {
+        door:            { level: 1.0,  cut: 9000,  ticks: 1.0 },
+        vestibule:       { level: 1.0,  cut: 11000, ticks: 1.0 },
+        library:         { level: 0.85, cut: 6000,  ticks: 0.8 },
+        'sacred-no':     { level: 0.85, cut: 5500,  ticks: 0.8 },
+        'inner-daughter':{ level: 0.85, cut: 5500,  ticks: 0.8 },
+        'velvet-room':   { level: 0.75, cut: 3200,  ticks: 0.35 },
+        membership:      { level: 0.75, cut: 3500,  ticks: 0.5 },
+        midnight:        { level: 0.25, cut: 1800,  ticks: 0 },
+        'private':       { level: 0.55, cut: 2600,  ticks: 0.3 }
+      };
+      var current = ROOMS.door;
       function impulse(sec) {
         var n = Math.floor(ctx.sampleRate * sec), buf = ctx.createBuffer(2, n, ctx.sampleRate);
-        for (var c = 0; c < 2; c++) { var d = buf.getChannelData(c); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6); }
+        for (var c = 0; c < 2; c++) { var d = buf.getChannelData(c); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); }
         return buf;
       }
       function start() {
         if (on) return;
         try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
         master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-        // the music bed, through a gentle low-pass that closes as she goes deeper
-        warmth = ctx.createBiquadFilter(); warmth.type = 'lowpass'; warmth.frequency.value = 12000; warmth.Q.value = 0.5;
-        bed = ctx.createGain(); bed.gain.value = 0; bed.connect(warmth); warmth.connect(master);
-        // the page's own touches, with a little room around them
-        verb = ctx.createConvolver(); verb.buffer = impulse(3.5);
-        fx = ctx.createGain(); fx.gain.value = 1; fx.connect(master);
-        var wet = ctx.createGain(); wet.gain.value = 0.45; verb.connect(wet); wet.connect(master);
+        warmth = ctx.createBiquadFilter(); warmth.type = 'lowpass'; warmth.frequency.value = current.cut; warmth.Q.value = 0.5;
+        room = ctx.createGain(); room.gain.value = current.level;
+        bed = ctx.createGain(); bed.gain.value = 0;
+        bed.connect(warmth); warmth.connect(room); room.connect(master);
+        verb = ctx.createConvolver(); verb.buffer = impulse(1.6);
+        var wet = ctx.createGain(); wet.gain.value = 0.3; verb.connect(wet); wet.connect(master);
         on = true; setLevel();
+        // no chime, no reveal: the quiet simply changes
         fetch(BED_URL).then(function (r) { return r.arrayBuffer(); })
           .then(function (data) { return new Promise(function (res, rej) { ctx.decodeAudioData(data, res, rej); }); })
           .then(function (buf) {
@@ -561,18 +589,48 @@
             src.buffer = buf; src.loop = true;
             src.loopStart = PAD; src.loopEnd = Math.min(PAD + LOOP, buf.duration);
             src.connect(bed); src.start(0, PAD);
-            bed.gain.setTargetAtTime(0.7, ctx.currentTime, 1.2);
+            bed.gain.setTargetAtTime(BASE, ctx.currentTime, 1.5);
           })
-          .catch(function () { /* without the bed, the page's touches still play */ });
-        setTimeout(shimmer, 12000);
+          .catch(function () { /* without the room tone, the touches still play */ });
+        setTimeout(candle, 6000);
       }
-      function setLevel() { if (on) master.gain.setTargetAtTime(muted ? 0 : 0.5 * tone * (ducked ? 0.18 : 1), ctx.currentTime, muted ? 0.35 : (ducked ? 0.6 : 1.5)); }
+      function setLevel() { if (on) master.gain.setTargetAtTime(muted ? 0 : 0.5 * tone * (ducked ? 0.18 : 1), ctx.currentTime, muted ? 0.35 : 1.5); }
       function noise(sec) {
         var n = Math.floor(ctx.sampleRate * sec), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
         for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
         var src = ctx.createBufferSource(); src.buffer = b; return src;
       }
-      // a soft electric-piano note, blooming into the room
+      // a tiny wick tick, a few seconds apart, never on a pattern
+      function candle() {
+        if (!on) return;
+        if (!muted && current.ticks > 0 && Math.random() < current.ticks) {
+          var t = ctx.currentTime, count = 1 + (Math.random() < 0.35 ? 1 : 0);
+          for (var j = 0; j < count; j++) {
+            var at = t + j * (0.012 + Math.random() * 0.03);
+            var src = noise(0.004), f = ctx.createBiquadFilter(), g = ctx.createGain();
+            f.type = 'bandpass'; f.frequency.value = 2500 + Math.random() * 2500; f.Q.value = 0.9;
+            g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.05 + Math.random() * 0.05, at + 0.0008); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.004);
+            src.connect(f); f.connect(g); g.connect(master); src.start(at);
+          }
+        }
+        setTimeout(candle, 4000 + Math.random() * 10000);
+      }
+      // felt meeting warm wood: a short, damped, rounded contact
+      function felt(level) {
+        if (!on) return;
+        var t = ctx.currentTime;
+        [[230, 0.07, 1], [610, 0.035, 0.45]].forEach(function (p) {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.setValueAtTime(p[0] * 1.04, t); o.frequency.exponentialRampToValueAtTime(p[0], t + 0.02);
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level * p[2], t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + p[1]);
+          o.connect(g); g.connect(master); o.start(t); o.stop(t + p[1] + 0.02);
+        });
+        var src = noise(0.03), lp = ctx.createBiquadFilter(), ng = ctx.createGain();
+        lp.type = 'lowpass'; lp.frequency.value = 2200;
+        ng.gain.setValueAtTime(0.0001, t); ng.gain.exponentialRampToValueAtTime(level * 0.35, t + 0.002); ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.012);
+        src.connect(lp); lp.connect(ng); ng.connect(master); ng.connect(verb); src.start(t);
+      }
+      // a soft electric-piano note
       function bloom(freq, level, delay) {
         if (!on) return;
         var t = ctx.currentTime + (delay || 0);
@@ -580,19 +638,13 @@
         car.frequency.value = freq; mod.frequency.value = freq;
         mg.gain.setValueAtTime(freq * 1.4, t); mg.gain.exponentialRampToValueAtTime(freq * 0.05, t + 1.6);
         amp.gain.setValueAtTime(0.0001, t); amp.gain.exponentialRampToValueAtTime(level || 0.08, t + 0.05); amp.gain.exponentialRampToValueAtTime(0.0001, t + 4.5);
-        mod.connect(mg); mg.connect(car.frequency); car.connect(amp); amp.connect(verb); amp.connect(fx);
+        mod.connect(mg); mg.connect(car.frequency); car.connect(amp); amp.connect(verb); amp.connect(master);
         car.start(t); mod.start(t); car.stop(t + 4.6); mod.stop(t + 4.6);
-      }
-      function shimmer() {
-        if (!on) return;
-        bloom(chord[2 + Math.floor(Math.random() * 3)] * 2, 0.02);
-        setTimeout(shimmer, 14000 + Math.random() * 12000);
       }
       return {
         start: start,
         enabled: function () { return on; },
         audible: function () { return on && !muted; },
-        // the room hushes while her voice speaks
         duck: function (d) { ducked = d; setLevel(); },
         mute: function (m) {
           muted = m;
@@ -600,32 +652,31 @@
           setLevel();
         },
         level: function (v) { tone = v; setLevel(); },
-        // deeper in, the music grows warmer and closer, never darker
-        depth: function (d) {
+        depth: function () {},
+        // a slight shift of the same room tone, never a new soundtrack
+        room: function (id) {
+          current = ROOMS[id] || ROOMS.door;
           if (!on) return;
-          warmth.frequency.setTargetAtTime(12000 - d * 8500, ctx.currentTime, 2.5);
+          room.gain.setTargetAtTime(current.level, ctx.currentTime, 2.5);
+          warmth.frequency.setTargetAtTime(current.cut, ctx.currentTime, 2.5);
         },
-        // a fingertip on felt
-        touch: function () {
+        // pressing a control
+        touch: function () { felt(0.05); },
+        // claiming a declaration: one damped contact, not a reward
+        claim: function () { felt(0.11); },
+        // heavy fabric, short and close, at a few chosen thresholds
+        fabric: function () {
           if (!on) return;
-          var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
-          o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(170, t + 0.1);
-          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-          o.connect(g); g.connect(fx); g.connect(verb); o.start(t); o.stop(t + 0.25);
+          var t = ctx.currentTime, src = noise(0.6), f = ctx.createBiquadFilter(), g = ctx.createGain();
+          f.type = 'bandpass'; f.Q.value = 0.9;
+          f.frequency.setValueAtTime(1800, t); f.frequency.exponentialRampToValueAtTime(800, t + 0.5);
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+          src.connect(f); f.connect(g); g.connect(master); src.start(t);
         },
-        // silk drawn across the room between thoughts
-        silk: function () {
+        // once only: two notes when her reading appears
+        reading: function () {
           if (!on) return;
-          var t = ctx.currentTime, src = noise(1.8), f = ctx.createBiquadFilter(), g = ctx.createGain();
-          f.type = 'bandpass'; f.Q.value = 1.2;
-          f.frequency.setValueAtTime(2400, t); f.frequency.exponentialRampToValueAtTime(600, t + 1.6);
-          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
-          src.connect(f); f.connect(g); g.connect(verb); g.connect(fx); src.start(t);
-        },
-        // claiming a declaration: two notes of the chord, a breath apart
-        claim: function () {
-          if (!on) return;
-          bloom(chord[1] * 2, 0.07); bloom(chord[3] * 2, 0.05, 0.28);
+          bloom(chord[1] * 2, 0.06); bloom(chord[3] * 2, 0.045, 0.32);
         }
       };
     })();
@@ -689,13 +740,18 @@
       b.addEventListener('click', function () {
         if (b.dataset.door === 'sound') { sound.start(); sound.mute(false); } else { sound.mute(true); }
         syncToggle(); toggle.hidden = false;
-        sound.touch(); sound.silk();
+        sound.touch();
         if (memory.claims.length === 4) { swap(threshold, $('#house'), enterHouse); }
         else { swap(threshold, $('#ritual'), function () { showStage(0); }); }
       });
     });
     setScene('threshold');
     inkIn(threshold);
+
+    $('#to-rooms').addEventListener('click', function () {
+      sound.mute(true); syncToggle(); toggle.hidden = false;
+      swap(threshold, $('#house'), enterHouse);
+    });
 
     /* ---------- Declarations ---------- */
     var stages = [
@@ -772,7 +828,7 @@
     }
 
     function claim(n, o) {
-      sound.claim(); sound.silk();
+      sound.claim();
       claims[n] = { text: o[0], key: o[1] };
       if (n + 1 < stages.length) {
         ritual.querySelectorAll('.ink').forEach(function (el) { el.classList.add('dissolve'); });
@@ -788,7 +844,7 @@
     $('#r-back').addEventListener('click', function () {
       sound.touch();
       if (current > 0) { ritualTo(current - 1); }
-      else { swap(ritual, threshold, function () { setScene('threshold'); setDepth(0); }); }
+      else { swap(ritual, threshold, function () { setScene('threshold'); setDepth(0); sound.room('door'); }); }
     });
     $('#reading-back').addEventListener('click', function () {
       sound.touch();
@@ -817,6 +873,7 @@
       return 'sacred-no';
     }
     function showReading() {
+      sound.reading();
       setDepth(0.62);
       var echoes = $('#echoes'); echoes.innerHTML = '';
       memory.claims.forEach(function (c) {
@@ -826,7 +883,7 @@
       $('#verdict').textContent = 'Begin in ' + r[0] + '.';
       $('#why').textContent = r[1];
     }
-    $('#enter-house').addEventListener('click', function () { sound.touch(); sound.silk(); swap($('#reading'), $('#house'), enterHouse); });
+    $('#enter-house').addEventListener('click', function () { sound.touch(); sound.fabric(); swap($('#reading'), $('#house'), enterHouse); });
 
     /* ---------- The house ---------- */
     function enterHouse() {
@@ -845,6 +902,7 @@
           inkIn(en.target);
           setDepth(parseFloat(en.target.dataset.depth));
           setScene(en.target.dataset.scene || 'none');
+          sound.room(en.target.id);
           if (memory.seen.indexOf(en.target.id) === -1) { memory.seen.push(en.target.id); remember(); }
         });
       }, { threshold: 0.35 });
@@ -883,7 +941,7 @@
     /* ---------- Private request ---------- */
     var req = $('#request'), form = $('#request-form'), q = 0, qs = form.querySelectorAll('.q'), err = $('#q-error'), opener = null;
     $('#open-request').addEventListener('click', function (e) {
-      sound.touch(); sound.silk(); opener = e.currentTarget;
+      sound.touch(); sound.fabric(); opener = e.currentTarget;
       q = 0; qs.forEach(function (el, i) { el.hidden = i !== 0; });
       $('#q-next').textContent = 'Continue'; err.textContent = ''; $('#q-row').hidden = false; $('#q-copy').textContent = 'Copy my request';
       req.hidden = false; document.body.style.overflow = 'hidden';
@@ -912,7 +970,7 @@
         $('#q-mail').href = 'mailto:hello@cherielinda.com?subject=' + encodeURIComponent('A private request') + '&body=' + encodeURIComponent(body);
         $('#q-row').hidden = true;
       }
-      sound.touch(); sound.silk();
+      sound.touch();
       var cur = qs[q];
       cur.querySelectorAll('.ink').forEach(function (el) { el.classList.add('dissolve'); });
       setTimeout(function () {
