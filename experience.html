@@ -98,8 +98,35 @@
     }
 
     /* Framed images inside rooms */
-    .plate { margin: 0; }
-    .plate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .plate { margin: 0; position: relative; overflow: hidden; max-width: 100%; }
+    .plate img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 40%; }
+    /* Edges dissolve into the room: soft on all four sides, like film fading at the frame */
+    .plate-feather {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 76%, transparent 100%);
+      -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 76%, transparent 100%);
+              mask-composite: intersect;
+    }
+    /* A doorway: arched top, the floor falling away into shadow */
+    .plate-arch {
+      border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+      -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+              mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+    }
+    /* A wide band that fades at both sides and down into the room's name */
+    .plate-veil {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 80%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 14%, #000 62%, transparent 100%);
+      -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 80%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 14%, #000 62%, transparent 100%);
+              mask-composite: intersect;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .plate img { animation: drift 26s ease-in-out infinite alternate; }
+      @keyframes drift {
+        from { transform: scale(1.03) translate(0, 0); }
+        to { transform: scale(1.1) translate(-1.5%, -1.2%); }
+      }
+    }
     .room-split {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -109,7 +136,7 @@
     .room-split.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .room-split.flip .plate { order: -1; }
     .plate-tall { aspect-ratio: 3 / 4; }
-    .plate-wide { aspect-ratio: 16 / 9; max-width: 44rem; margin-bottom: 3rem; }
+    .plate-wide { aspect-ratio: 16 / 9; max-width: 50rem; margin-bottom: -2rem; }
     .plate-low { aspect-ratio: 5 / 4; }
 
     /* Ink: text bleeds into the page instead of sliding in */
@@ -401,7 +428,7 @@
             <p class="ink">Leave something at the door. Five phrases for when no feels too harsh and explaining feels like a debt. They're free.</p>
             <a class="take ink" href="https://pensight.com/x/cherielinda/boundary-vault" data-track="boundary-vault">Take the five phrases</a>
           </div>
-          <figure class="plate plate-low ink"><img src="media/vestibule.jpg" alt="A woman with her eyes closed, one hand resting on her chest" loading="lazy"></figure>
+          <figure class="plate plate-low plate-feather ink"><img src="media/vestibule.jpg" alt="A woman with her eyes closed, one hand resting on her chest" loading="lazy"></figure>
         </div>
       </section>
 
@@ -419,7 +446,7 @@
 
       <section class="room" id="sacred-no" data-depth="0.32" data-scene="none">
         <div class="room-split flip">
-          <figure class="plate plate-tall ink"><img src="media/sacred-no.jpg" alt="A woman in silhouette, in profile, lit in rose and amber" loading="lazy"></figure>
+          <figure class="plate plate-tall plate-arch ink"><img src="media/sacred-no.jpg" alt="A woman in silhouette, in profile, lit in rose and amber" loading="lazy"></figure>
           <div>
             <p class="yours ink" hidden>This one is yours.</p>
             <h2 class="room-name ink">The Sacred No</h2>
@@ -472,7 +499,7 @@
             <a class="take ink" href="https://pensight.com/x/cherielinda" data-track="product-membership">Take a key</a>
             <p class="been-here ink" hidden>You've been here before.</p>
           </div>
-          <figure class="plate plate-tall ink"><img src="media/membership.jpg" alt="A woman's profile in silhouette against warm light" loading="lazy"></figure>
+          <figure class="plate plate-tall plate-arch ink"><img src="media/membership.jpg" alt="A woman's profile in silhouette against warm light" loading="lazy"></figure>
         </div>
       </section>
 
@@ -487,7 +514,7 @@
       </section>
 
       <section class="room" id="private" data-depth="1" data-scene="none">
-        <figure class="plate plate-wide ink"><img src="media/private.jpg" alt="Close on a woman's lips and jaw in soft gold light" loading="lazy"></figure>
+        <figure class="plate plate-wide plate-veil ink"><img src="media/private.jpg" alt="Close on a woman's lips and jaw in soft gold light" loading="lazy"></figure>
         <p class="yours ink" hidden>This one is yours.</p>
         <h2 class="room-name ink">The private room</h2>
         <p class="ink">Tell me the moment you're in. I'll record a ritual for it, five to ten minutes in my voice, and send it only to you.</p>
