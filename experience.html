@@ -36,7 +36,6 @@
       --candle: #D9A86C;
       --oxblood: #4A1420;
       --bg: #3A0F19;
-      --soft: 14px;          /* texture blur, sharpens with depth */
       --fade: 1.8s;
       --gutter: clamp(1.25rem, 5vw, 4rem);
     }
@@ -62,16 +61,26 @@
     button { font: inherit; color: inherit; }
     [hidden] { display: none !important; }
 
-    /* Velvet texture: blurred at the door, sharpening as she goes deeper */
+    /* Candlelight: two soft pools of warm light on a smooth ground, breathing slowly */
     .atmos {
-      position: fixed; inset: -40px;
+      position: fixed; inset: 0;
       z-index: 0;
       pointer-events: none;
-      filter: blur(var(--soft));
-      opacity: 0.3;
-      transition: filter 3s ease;
+      background:
+        radial-gradient(ellipse 55% 45% at 28% 32%, rgba(217, 168, 108, 0.13), transparent 70%),
+        radial-gradient(ellipse 45% 55% at 82% 88%, rgba(185, 112, 122, 0.10), transparent 72%);
     }
-    .atmos svg { width: 100%; height: 100%; display: block; }
+    /* Fine film grain, felt more than seen */
+    .grain {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      opacity: 0.07;
+      mix-blend-mode: overlay;
+    }
+    .grain svg { width: 100%; height: 100%; display: block; }
+    @media (prefers-reduced-motion: no-preference) {
+      .atmos { animation: candle 12s ease-in-out infinite alternate; }
+      @keyframes candle { from { opacity: 0.7; } to { opacity: 1; } }
+    }
     .vignette {
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background: radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(0,0,0,0.55) 100%);
@@ -345,19 +354,19 @@
     @media (prefers-reduced-motion: reduce) {
       :root { --fade: 0.01s; }
       .ink { filter: none; }
-      .atmos { transition: none; }
       body { transition: none; }
     }
   </style>
 </head>
 <body>
-  <div class="atmos" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-      <filter id="velvet">
-        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.032" numOctaves="3" seed="7"/>
-        <feColorMatrix values="0 0 0 0 0.42  0 0 0 0 0.08  0 0 0 0 0.13  0 0 0 1.2 -0.35"/>
+  <div class="atmos" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
       </filter>
-      <rect width="100%" height="100%" filter="url(#velvet)"/>
+      <rect width="100%" height="100%" filter="url(#grain)"/>
     </svg>
   </div>
   <div class="vignette" aria-hidden="true"></div>
@@ -571,7 +580,6 @@
       var seg = d * (depthColors.length - 1), i = Math.min(Math.floor(seg), depthColors.length - 2), t = seg - i;
       var c = depthColors[i].map(function (v, k) { return Math.round(v + (depthColors[i + 1][k] - v) * t); });
       document.body.style.backgroundColor = 'rgb(' + c.join(',') + ')';
-      document.documentElement.style.setProperty('--soft', (14 - d * 13).toFixed(1) + 'px');
       sound.depth(d);
     }
 
