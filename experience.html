@@ -302,8 +302,9 @@
     .fader { flex: 1; display: grid; gap: 0.35rem; }
     .fader label { font-size: 0.8125rem; color: var(--powder-soft); }
     .fader input { -webkit-appearance: none; appearance: none; width: 100%; height: 2rem; background: transparent; cursor: pointer; }
-    .fader input::-webkit-slider-runnable-track { height: 3px; background: #0C0305; box-shadow: inset 0 1px 2px rgba(0,0,0,0.8); }
+    .fader input::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, var(--candle) var(--p, 0%), #0C0305 var(--p, 0%)); box-shadow: inset 0 1px 2px rgba(0,0,0,0.8); }
     .fader input::-moz-range-track { height: 3px; background: #0C0305; }
+    .fader input::-moz-range-progress { height: 3px; background: var(--candle); }
     .fader input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 26px; margin-top: -11.5px; background: linear-gradient(90deg, #8C6F69, #E7D6D0 45%, #8C6F69); border: 1px solid #1A060B; }
     .fader input::-moz-range-thumb { width: 14px; height: 26px; border-radius: 0; background: linear-gradient(90deg, #8C6F69, #E7D6D0 45%, #8C6F69); border: 1px solid #1A060B; }
 
@@ -470,8 +471,8 @@
           <div class="console-row">
             <button class="key" id="listen" aria-pressed="false">Listen</button>
             <div class="fader">
-              <label for="room-tone">Room tone</label>
-              <input type="range" id="room-tone" min="0" max="100" value="40">
+              <label for="excerpt-pos">Position</label>
+              <input type="range" id="excerpt-pos" min="0" max="50" step="0.1" value="0" aria-valuetext="0:00">
             </div>
           </div>
         </div>
@@ -966,7 +967,24 @@
     });
     excerpt.addEventListener('ended', function () { excerpt.currentTime = 0; setKey(false, 'Ready'); });
     excerpt.addEventListener('error', function () { setKey(false, 'Could not load'); });
-    $('#room-tone').addEventListener('input', function (e) { if (!sound.enabled()) sound.start(); sound.level(e.target.value / 100); });
+    var pos = $('#excerpt-pos'), dragging = false;
+    function showPos() {
+      pos.value = excerpt.currentTime;
+      pos.style.setProperty('--p', (excerpt.duration ? excerpt.currentTime / excerpt.duration * 100 : 0) + '%');
+      pos.setAttribute('aria-valuetext', clock(excerpt.currentTime) + ' of ' + clock(excerpt.duration));
+    }
+    excerpt.addEventListener('loadedmetadata', function () { pos.max = excerpt.duration.toFixed(1); showPos(); });
+    excerpt.addEventListener('timeupdate', function () { if (!dragging) showPos(); });
+    excerpt.addEventListener('ended', showPos);
+    pos.addEventListener('pointerdown', function () { dragging = true; });
+    pos.addEventListener('pointerup', function () { dragging = false; });
+    pos.addEventListener('input', function () {
+      excerpt.currentTime = parseFloat(pos.value);
+      pos.style.setProperty('--p', (pos.value / pos.max * 100) + '%');
+      var t = clock(excerpt.currentTime) + ' / ' + clock(excerpt.duration);
+      state.textContent = listen.getAttribute('aria-pressed') === 'true' ? t : 'Paused at ' + clock(excerpt.currentTime);
+      pos.setAttribute('aria-valuetext', clock(excerpt.currentTime) + ' of ' + clock(excerpt.duration));
+    });
 
     /* ---------- Private request ---------- */
     var req = $('#request'), form = $('#request-form'), q = 0, qs = form.querySelectorAll('.q'), err = $('#q-error'), opener = null;
