@@ -182,6 +182,23 @@
       transform: rotate(-90deg);
       transform-origin: 50% 50%;
     }
+    .sound-toggle {
+      position: fixed; z-index: 11;
+      top: calc(1rem + env(safe-area-inset-top, 0px));
+      right: max(1rem, env(safe-area-inset-right, 0px));
+      background: rgba(20, 5, 9, 0.55); border: 1px solid rgba(242, 230, 225, 0.25);
+      padding: 0.45rem 0.85rem; cursor: pointer;
+      font-size: 0.875rem; font-style: italic; color: var(--powder-soft);
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .sound-toggle:hover { color: var(--powder); border-color: rgba(242, 230, 225, 0.5); }
+    .sound-toggle .wave { width: 1.1rem; height: 0.8rem; }
+    .sound-toggle .wave path { stroke: currentColor; fill: none; stroke-width: 1.4; stroke-linecap: round; }
+    .sound-toggle[aria-pressed="false"] .wave .on { display: none; }
+    .sound-toggle[aria-pressed="true"] .wave .off { display: none; }
+    .ritual-nav { display: flex; gap: 2.5rem; margin-top: 4rem; }
+    .ritual-nav .skip { margin-top: 0; }
+    .reading-nav { display: flex; align-items: baseline; gap: 2rem; flex-wrap: wrap; }
     .skip { margin-top: 4rem; font-size: 0.9375rem; color: var(--powder-soft); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.22em; align-self: flex-start; }
 
     /* Reading */
@@ -340,6 +357,11 @@
     <img class="scene" data-scene="midnight" src="media/midnight.jpg" alt="" loading="lazy">
   </div>
 
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" hidden>
+    <svg class="wave" viewBox="0 0 22 16" aria-hidden="true"><path class="on" d="M1 8c3-6 5-6 7 0s4 6 7 0 4-6 6 0"/><path class="off" d="M1 8h20"/></svg>
+    <span id="sound-label">Turn sound on</span>
+  </button>
+
   <main class="stage">
 
     <!-- Threshold -->
@@ -358,7 +380,7 @@
       <h2 class="lead ink" id="r-lead"></h2>
       <p class="how ink">Press and hold the one that is yours.</p>
       <ul class="claims" id="r-claims"></ul>
-      <button class="skip ink" id="r-skip">Go straight in</button>
+      <div class="ritual-nav ink"><button class="skip" id="r-back" type="button">Back</button><button class="skip" id="r-skip" type="button">Go straight in</button></div>
     </section>
 
     <!-- Reading -->
@@ -366,7 +388,7 @@
       <div id="echoes"></div>
       <h2 class="verdict ink" id="verdict"></h2>
       <p class="why ink" id="why"></p>
-      <button class="press ink" id="enter-house">Go in</button>
+      <div class="reading-nav ink"><button class="press" id="enter-house">Go in</button><button class="linkish" id="reading-back" type="button">Back</button></div>
     </section>
 
     <!-- The house -->
@@ -540,7 +562,7 @@
 
     /* ---------- Sound: a warm, breathing chord, only after she chooses it ---------- */
     var sound = (function () {
-      var ctx = null, master, dry, wet, filter, verb, voices = [], on = false, tone = 0.4, chordIx = -1;
+      var ctx = null, master, dry, wet, filter, verb, voices = [], on = false, muted = false, tone = 0.4, chordIx = -1;
       // Db major 9, Bb minor 9, Gb major 9, then Db over F: warm, unresolved, never dark
       var chords = [
         [138.59, 207.65, 261.63, 349.23, 311.13],
@@ -580,7 +602,7 @@
         on = true; setLevel();
         shimmer();
       }
-      function setLevel() { if (on) master.gain.setTargetAtTime(0.5 * tone, ctx.currentTime, 2); }
+      function setLevel() { if (on) master.gain.setTargetAtTime(muted ? 0 : 0.5 * tone, ctx.currentTime, muted ? 0.35 : 1.5); }
       function noise(sec) {
         var n = Math.floor(ctx.sampleRate * sec), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
         for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
@@ -606,6 +628,12 @@
       return {
         start: start,
         enabled: function () { return on; },
+        audible: function () { return on && !muted; },
+        mute: function (m) {
+          muted = m;
+          if (on && ctx.state === 'suspended' && !m) ctx.resume();
+          setLevel();
+        },
         level: function (v) { tone = v; setLevel(); },
         depth: function (d) {
           if (!on) return;
@@ -677,6 +705,19 @@
       }, wait);
     }
 
+    /* ---------- Sound switch, always within reach ---------- */
+    var toggle = $('#sound-toggle');
+    function syncToggle() {
+      var hearing = sound.audible();
+      toggle.setAttribute('aria-pressed', hearing ? 'true' : 'false');
+      $('#sound-label').textContent = hearing ? 'Turn sound off' : 'Turn sound on';
+    }
+    toggle.addEventListener('click', function () {
+      if (sound.audible()) { sound.mute(true); }
+      else { sound.start(); sound.mute(false); sound.touch(); }
+      syncToggle();
+    });
+
     /* ---------- Threshold ---------- */
     var threshold = $('#threshold');
     if (memory.visits > 1) {
@@ -687,7 +728,8 @@
     }
     document.querySelectorAll('[data-door]').forEach(function (b) {
       b.addEventListener('click', function () {
-        if (b.dataset.door === 'sound') sound.start();
+        if (b.dataset.door === 'sound') { sound.start(); sound.mute(false); } else { sound.mute(true); }
+        syncToggle(); toggle.hidden = false;
         sound.touch(); sound.silk();
         if (memory.claims.length === 4) { swap(threshold, $('#house'), enterHouse); }
         else { swap(threshold, $('#ritual'), function () { showStage(0); }); }
@@ -718,7 +760,16 @@
     var claims = [], ritual = $('#ritual');
     var HOLD = reduced ? 900 : 1400, RING = 113.1;
 
+    var current = 0;
+    function ritualTo(n) {
+      ritual.querySelectorAll('.ink').forEach(function (el) { el.classList.add('dissolve'); });
+      setTimeout(function () {
+        ritual.querySelectorAll('.ink').forEach(function (el) { el.classList.remove('dissolve', 'is-in'); });
+        showStage(n); inkIn(ritual);
+      }, reduced ? 0 : 1400);
+    }
     function showStage(n) {
+      current = n;
       setScene('smoke');
       setDepth(n / stages.length * 0.6);
       $('#r-lead').textContent = stages[n].lead;
@@ -775,6 +826,15 @@
         swap(ritual, $('#reading'), showReading);
       }
     }
+    $('#r-back').addEventListener('click', function () {
+      sound.touch();
+      if (current > 0) { ritualTo(current - 1); }
+      else { swap(ritual, threshold, function () { setScene('threshold'); setDepth(0); }); }
+    });
+    $('#reading-back').addEventListener('click', function () {
+      sound.touch();
+      swap($('#reading'), ritual, function () { showStage(stages.length - 1); });
+    });
     $('#r-skip').addEventListener('click', function () { sound.touch(); swap(ritual, $('#house'), enterHouse); });
 
     /* ---------- Reading ---------- */
