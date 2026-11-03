@@ -266,47 +266,6 @@
     .library { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
     .library img { width: 100%; height: auto; display: block; box-shadow: 18px 22px 0 rgba(0,0,0,0.35); }
 
-    /* Tactile player */
-    .console {
-      margin: 3rem 0 2rem;
-      max-width: 30rem;
-      padding: 1.5rem 1.5rem 1.25rem;
-      background: linear-gradient(#22090E, #1A060B);
-      border: 1px solid rgba(242, 230, 225, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 18px 40px rgba(0,0,0,0.45);
-    }
-    .console-window {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-      padding: 0.6rem 0.85rem;
-      background: #0C0305;
-      border: 1px solid rgba(0,0,0,0.6);
-      box-shadow: inset 0 2px 6px rgba(0,0,0,0.7);
-      font-size: 0.9375rem;
-      color: var(--candle);
-      margin-bottom: 1.25rem;
-    }
-    .console-window .state { color: var(--powder-soft); font-style: italic; }
-    .console-row { display: flex; align-items: center; gap: 1.5rem; }
-    .key {
-      flex: none;
-      width: 4.25rem; height: 3rem;
-      background: linear-gradient(#3B1A20, #2A0F15);
-      border: 1px solid rgba(0,0,0,0.7);
-      box-shadow: 0 4px 0 #0A0204, inset 0 1px 0 rgba(255,255,255,0.08);
-      cursor: pointer;
-      font-size: 0.875rem;
-      color: var(--powder);
-      transition: transform 0.07s ease, box-shadow 0.07s ease;
-    }
-    .key[aria-pressed="true"] { transform: translateY(3px); box-shadow: 0 1px 0 #0A0204, inset 0 2px 4px rgba(0,0,0,0.6); color: var(--candle); }
-    .fader { flex: 1; display: grid; gap: 0.35rem; }
-    .fader label { font-size: 0.8125rem; color: var(--powder-soft); }
-    .fader input { -webkit-appearance: none; appearance: none; width: 100%; height: 2rem; background: transparent; cursor: pointer; }
-    .fader input::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, var(--candle) var(--p, 0%), #0C0305 var(--p, 0%)); box-shadow: inset 0 1px 2px rgba(0,0,0,0.8); }
-    .fader input::-moz-range-track { height: 3px; background: #0C0305; }
-    .fader input::-moz-range-progress { height: 3px; background: var(--candle); }
-    .fader input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 26px; margin-top: -11.5px; background: linear-gradient(90deg, #8C6F69, #E7D6D0 45%, #8C6F69); border: 1px solid #1A060B; }
-    .fader input::-moz-range-thumb { width: 14px; height: 26px; border-radius: 0; background: linear-gradient(90deg, #8C6F69, #E7D6D0 45%, #8C6F69); border: 1px solid #1A060B; }
 
     /* Midnight room */
     .midnight-line { font-size: clamp(1.75rem, 4.5vw, 2.75rem); line-height: 1.25; max-width: 22ch; margin: 1rem 0 1.5rem; font-style: italic; }
@@ -349,8 +308,7 @@
       .library { grid-template-columns: 1fr; }
       .library img { max-width: 12rem; }
       .room { padding-top: 14vh; }
-      .console-row { gap: 1rem; }
-    }
+      }
 
     @media (prefers-reduced-motion: reduce) {
       :root { --fade: 0.01s; }
@@ -465,18 +423,6 @@
         <p class="yours ink" hidden>This one is yours.</p>
         <h2 class="room-name ink">The Velvet Room</h2>
         <p class="ink">Five audio rituals and five ritual videos, among them <em>The Inner No</em>, <em>The Sacred Closure</em>, and <em>Energy Alchemy</em>. Both ritual guides are inside. Everything, kept in one place.</p>
-
-        <div class="console ink" role="group" aria-label="Listen to an excerpt">
-          <div class="console-window"><span id="track-name">The Inner No, an excerpt</span><span class="state" id="track-state">Ready</span></div>
-          <div class="console-row">
-            <button class="key" id="listen" aria-pressed="false">Listen</button>
-            <div class="fader">
-              <label for="excerpt-pos">Position</label>
-              <input type="range" id="excerpt-pos" min="0" max="50" step="0.1" value="0" aria-valuetext="0:00">
-            </div>
-          </div>
-        </div>
-        <audio id="excerpt" preload="metadata" src="audio/velvet-excerpt.mp3"></audio>
 
         <p class="price ink">$497</p>
         <a class="take ink" href="https://pensight.com/x/cherielinda/the-velvet-room" data-track="product-velvet-room">Enter The Velvet Room</a>
@@ -933,45 +879,6 @@
         $('#midnight-open').hidden = false; $('#midnight-locked').hidden = true;
       }
     }
-
-    /* ---------- Velvet Room console ---------- */
-    var excerpt = $('#excerpt'), listen = $('#listen'), state = $('#track-state');
-    function clock(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
-    function setKey(playing, label) {
-      listen.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      listen.textContent = playing ? 'Pause' : 'Listen';
-      if (label) state.textContent = label;
-      sound.duck(playing);
-    }
-    listen.addEventListener('click', function () {
-      sound.touch();
-      if (listen.getAttribute('aria-pressed') === 'true') { excerpt.pause(); setKey(false, 'Paused at ' + clock(excerpt.currentTime)); return; }
-      setKey(true, 'Playing');
-      excerpt.play().catch(function () { setKey(false, 'Could not play'); });
-    });
-    excerpt.addEventListener('timeupdate', function () {
-      if (listen.getAttribute('aria-pressed') === 'true') state.textContent = clock(excerpt.currentTime) + ' / ' + clock(excerpt.duration);
-    });
-    excerpt.addEventListener('ended', function () { excerpt.currentTime = 0; setKey(false, 'Ready'); });
-    excerpt.addEventListener('error', function () { setKey(false, 'Could not load'); });
-    var pos = $('#excerpt-pos'), dragging = false;
-    function showPos() {
-      pos.value = excerpt.currentTime;
-      pos.style.setProperty('--p', (excerpt.duration ? excerpt.currentTime / excerpt.duration * 100 : 0) + '%');
-      pos.setAttribute('aria-valuetext', clock(excerpt.currentTime) + ' of ' + clock(excerpt.duration));
-    }
-    excerpt.addEventListener('loadedmetadata', function () { pos.max = excerpt.duration.toFixed(1); showPos(); });
-    excerpt.addEventListener('timeupdate', function () { if (!dragging) showPos(); });
-    excerpt.addEventListener('ended', showPos);
-    pos.addEventListener('pointerdown', function () { dragging = true; });
-    pos.addEventListener('pointerup', function () { dragging = false; });
-    pos.addEventListener('input', function () {
-      excerpt.currentTime = parseFloat(pos.value);
-      pos.style.setProperty('--p', (pos.value / pos.max * 100) + '%');
-      var t = clock(excerpt.currentTime) + ' / ' + clock(excerpt.duration);
-      state.textContent = listen.getAttribute('aria-pressed') === 'true' ? t : 'Paused at ' + clock(excerpt.currentTime);
-      pos.setAttribute('aria-valuetext', clock(excerpt.currentTime) + ' of ' + clock(excerpt.duration));
-    });
 
     /* ---------- Private request ---------- */
     var req = $('#request'), form = $('#request-form'), q = 0, qs = form.querySelectorAll('.q'), err = $('#q-error'), opener = null;
