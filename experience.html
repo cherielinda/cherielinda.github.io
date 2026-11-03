@@ -76,7 +76,7 @@
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background: radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(0,0,0,0.55) 100%);
     }
-    .stage { position: relative; z-index: 1; }
+    .stage { position: relative; z-index: 1; text-shadow: 0 1px 14px rgba(20,5,9,0.65); }
 
     /* Scenes: full-bleed film and stills that crossfade behind each moment */
     .scenes { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -87,14 +87,14 @@
       opacity: 0;
       transition: opacity 2.8s ease;
     }
-    .scene.is-on { opacity: var(--scene-o, 0.62); }
-    .scene[data-scene="smoke"] { --scene-o: 0.32; }
-    .scene[data-scene="midnight"] { --scene-o: 0.4; object-position: 50% 70%; }
+    .scene.is-on { opacity: var(--scene-o, 0.9); }
+    .scene[data-scene="smoke"] { --scene-o: 0.5; }
+    .scene[data-scene="midnight"] { --scene-o: 0.65; object-position: 50% 70%; }
     .scenes::after {
       content: ""; position: absolute; inset: 0;
       background:
-        linear-gradient(90deg, rgba(20,5,9,0.88) 0%, rgba(20,5,9,0.55) 45%, rgba(20,5,9,0.15) 100%),
-        linear-gradient(0deg, rgba(20,5,9,0.7) 0%, transparent 40%);
+        linear-gradient(90deg, rgba(20,5,9,0.78) 0%, rgba(20,5,9,0.3) 50%, rgba(20,5,9,0) 100%),
+        linear-gradient(0deg, rgba(20,5,9,0.55) 0%, transparent 35%);
     }
 
     /* Framed images inside rooms */
@@ -306,7 +306,7 @@
     @media (max-width: 720px) {
       .room-split, .room-split.flip { grid-template-columns: 1fr; }
       .room-split .plate { order: -1; max-width: 22rem; }
-      .scenes::after { background: linear-gradient(0deg, rgba(20,5,9,0.9) 0%, rgba(20,5,9,0.6) 60%, rgba(20,5,9,0.35) 100%); }
+      .scenes::after { background: linear-gradient(0deg, rgba(20,5,9,0.85) 0%, rgba(20,5,9,0.45) 55%, rgba(20,5,9,0.15) 100%); }
       .library { grid-template-columns: 1fr; }
       .library img { max-width: 12rem; }
       .room { padding-top: 14vh; }
@@ -498,8 +498,18 @@
         <label for="q-email" class="ink">Where should it find you?</label>
         <input type="email" id="q-email" autocomplete="email" class="ink">
       </div>
+      <div class="q" data-q="3" hidden>
+        <label for="q-final" class="ink">Your request is ready.</label>
+        <p class="hint ink">Send it to hello@cherielinda.com. Copy it, or open it in your email.</p>
+        <textarea id="q-final" rows="7" readonly class="ink"></textarea>
+        <div class="row ink">
+          <button type="button" class="press" id="q-copy">Copy my request</button>
+          <a id="q-mail" href="mailto:hello@cherielinda.com">Open in email</a>
+          <button type="button" class="linkish" id="q-done">Leave the room</button>
+        </div>
+      </div>
       <p class="error" id="q-error" role="alert"></p>
-      <div class="row">
+      <div class="row" id="q-row">
         <button type="submit" class="press" id="q-next">Continue</button>
         <button type="button" class="linkish" id="q-close">Leave the room</button>
       </div>
@@ -872,12 +882,20 @@
     $('#open-request').addEventListener('click', function (e) {
       sound.touch(); sound.silk(); opener = e.currentTarget;
       q = 0; qs.forEach(function (el, i) { el.hidden = i !== 0; });
-      $('#q-next').textContent = 'Continue'; err.textContent = '';
+      $('#q-next').textContent = 'Continue'; err.textContent = ''; $('#q-row').hidden = false; $('#q-copy').textContent = 'Copy my request';
       req.hidden = false; document.body.style.overflow = 'hidden';
       inkIn(qs[0]); setTimeout(function () { $('#q-moment').focus(); }, reduced ? 0 : 900);
     });
     function closeRequest() { req.hidden = true; document.body.style.overflow = ''; if (opener) opener.focus(); }
     $('#q-close').addEventListener('click', closeRequest);
+    $('#q-done').addEventListener('click', closeRequest);
+    $('#q-copy').addEventListener('click', function () {
+      var t = $('#q-final'), btn = $('#q-copy');
+      function selected() { t.focus(); t.select(); btn.textContent = 'Selected. Press copy on your keyboard.'; }
+      try {
+        navigator.clipboard.writeText(t.value).then(function () { btn.textContent = 'Copied'; sound.touch(); }, selected);
+      } catch (x) { selected(); }
+    });
     req.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeRequest(); });
     form.addEventListener('submit', function (e) {
       e.preventDefault(); err.textContent = '';
@@ -887,8 +905,9 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = 'Enter an email address so the ritual can reach you.'; return; }
         sound.claim();
         var body = 'My moment:\n' + $('#q-moment').value.trim() + '\n\nNever say:\n' + ($('#q-never').value.trim() || '(nothing)') + '\n\nSend it to:\n' + em;
-        window.location.href = 'mailto:hello@cherielinda.com?subject=' + encodeURIComponent('A private request') + '&body=' + encodeURIComponent(body);
-        return;
+        $('#q-final').value = body;
+        $('#q-mail').href = 'mailto:hello@cherielinda.com?subject=' + encodeURIComponent('A private request') + '&body=' + encodeURIComponent(body);
+        $('#q-row').hidden = true;
       }
       sound.touch(); sound.silk();
       var cur = qs[q];
