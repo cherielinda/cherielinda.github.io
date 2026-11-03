@@ -100,25 +100,11 @@
     /* Framed images inside rooms */
     .plate { margin: 0; position: relative; overflow: hidden; max-width: 100%; }
     .plate img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 40%; }
-    /* Edges dissolve into the room: soft on all four sides, like film fading at the frame */
-    .plate-feather {
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 76%, transparent 100%);
-      -webkit-mask-composite: source-in;
-              mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 76%, transparent 100%);
-              mask-composite: intersect;
-    }
     /* A doorway: arched top, the floor falling away into shadow */
     .plate-arch {
       border-radius: 50% 50% 0 0 / 34% 34% 0 0;
       -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
               mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
-    }
-    /* A wide band that fades at both sides and down into the room's name */
-    .plate-veil {
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 80%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 14%, #000 62%, transparent 100%);
-      -webkit-mask-composite: source-in;
-              mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 80%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 14%, #000 62%, transparent 100%);
-              mask-composite: intersect;
     }
     @media (prefers-reduced-motion: no-preference) {
       .plate img { animation: drift 26s ease-in-out infinite alternate; }
@@ -428,7 +414,7 @@
             <p class="ink">Leave something at the door. Five phrases for when no feels too harsh and explaining feels like a debt. They're free.</p>
             <a class="take ink" href="https://pensight.com/x/cherielinda/boundary-vault" data-track="boundary-vault">Take the five phrases</a>
           </div>
-          <figure class="plate plate-low plate-feather ink"><img src="media/vestibule.jpg" alt="A woman with her eyes closed, one hand resting on her chest" loading="lazy"></figure>
+          <figure class="plate plate-tall plate-arch ink"><img style="object-position: 64% 30%" src="media/vestibule.jpg" alt="A woman with her eyes closed, one hand resting on her chest" loading="lazy"></figure>
         </div>
       </section>
 
@@ -514,12 +500,16 @@
       </section>
 
       <section class="room" id="private" data-depth="1" data-scene="none">
-        <figure class="plate plate-wide plate-veil ink"><img src="media/private.jpg" alt="Close on a woman's lips and jaw in soft gold light" loading="lazy"></figure>
-        <p class="yours ink" hidden>This one is yours.</p>
-        <h2 class="room-name ink">The private room</h2>
-        <p class="ink">Tell me the moment you're in. I'll record a ritual for it, five to ten minutes in my voice, and send it only to you.</p>
-        <p class="price ink">$697, by request</p>
-        <button class="press ink" id="open-request">Make a request</button>
+        <div class="room-split flip">
+          <figure class="plate plate-tall plate-arch ink"><img style="object-position: 38% 22%" src="media/private.jpg" alt="Close on a woman's lips and jaw in soft gold light" loading="lazy"></figure>
+          <div>
+            <p class="yours ink" hidden>This one is yours.</p>
+            <h2 class="room-name ink">The private room</h2>
+            <p class="ink">Tell me the moment you're in. I'll record a ritual for it, five to ten minutes in my voice, and send it only to you.</p>
+            <p class="price ink">$697, by request</p>
+            <button class="press ink" id="open-request">Make a request</button>
+          </div>
+        </div>
       </section>
 
       <footer class="sign-off">
