@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFQ7XP05PY"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -9,341 +8,986 @@
     gtag('js', new Date());
     gtag('config', 'G-LFQ7XP05PY');
   </script>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-W4TPDJ5K');</script>
-  <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="p:domain_verify" content="d612c7126628212b8efc2bb4ccb4656c">
-
-  <title>Cherie Linda — I Don't Argue</title>
-  <meta name="description" content="Cherie Linda writes for women who are done explaining themselves. Start with five free phrases for saying no, or read I Don't Argue.">
+  <title>Cherie Linda</title>
+  <meta name="description" content="You don't have to explain why you're here.">
   <meta name="author" content="Cherie Linda">
   <link rel="canonical" href="https://cherielinda.com">
-  <meta name="theme-color" content="#EBD9D1">
-
-  <meta property="og:title" content="Cherie Linda — I Don't Argue">
-  <meta property="og:description" content="For women who are done explaining themselves. Five free phrases for saying no.">
+  <meta name="theme-color" content="#2A0C12">
+  <meta property="og:title" content="Cherie Linda">
+  <meta property="og:description" content="You don't have to explain why you're here.">
   <meta property="og:image" content="https://cherielinda.com/book_cover.jpg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cherielinda.com">
-
   <link rel="icon" href="/favicon.ico">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --paper: #EBD9D1;
-      --ink: #4A1420;
-      --ink-soft: #7A4A50;
+      --powder: #F2E6E1;
+      --powder-soft: #C9AEA9;
       --rose: #B9707A;
-      --wine: #2A0C12;
-      --powder: #F6ECE7;
-      --powder-soft: #D6BDB8;
-
-      --measure: 34rem;
-      --margin-col: 11rem;
-      --gutter: clamp(1rem, 4vw, 3rem);
+      --candle: #D9A86C;
+      --oxblood: #4A1420;
+      --bg: #3A0F19;
+      --fade: 1.8s;
+      --gutter: clamp(1.25rem, 5vw, 4rem);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
-
     body {
       margin: 0;
-      background: var(--paper);
-      color: var(--ink);
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--powder);
       font-family: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
       font-optical-sizing: auto;
       font-size: 1.1875rem;
-      line-height: 1.6;
+      line-height: 1.65;
       font-feature-settings: "kern", "liga", "onum";
+      transition: background-color 2.5s ease;
+      overflow-x: hidden;
     }
-
-    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
     a:hover { text-decoration-thickness: 2px; }
-    :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+    :focus-visible { outline: 1.5px solid var(--candle); outline-offset: 5px; }
+    button { font: inherit; color: inherit; }
+    [hidden] { display: none !important; }
 
-    .page {
-      max-width: 62rem;
-      margin: 0 auto;
-      padding: 0 var(--gutter);
+    /* Candlelight: two soft pools of warm light on a smooth ground, breathing slowly */
+    .atmos {
+      position: fixed; inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 55% 45% at 28% 32%, rgba(217, 168, 108, 0.13), transparent 70%),
+        radial-gradient(ellipse 45% 55% at 82% 88%, rgba(185, 112, 122, 0.10), transparent 72%);
     }
-
-    /* Masthead */
-    .masthead {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 1.75rem 0;
+    /* Fine film grain, felt more than seen */
+    .grain {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      opacity: 0.07;
+      mix-blend-mode: overlay;
     }
-    .wordmark {
-      font-size: 1.375rem;
-      font-style: italic;
-      font-weight: 500;
-      text-decoration: none;
-    }
-    .masthead nav { display: flex; gap: 1.5rem; font-size: 1rem; }
-    .masthead nav a { text-decoration: none; }
-    .masthead nav a:hover { text-decoration: underline; }
-
-    /* Hero */
-    .hero {
-      padding: clamp(3rem, 10vw, 7rem) 0 clamp(3rem, 8vw, 5.5rem);
-    }
-    .explaining {
-      max-width: 30rem;
-      margin: 0 0 1.5rem;
-      font-size: 1.0625rem;
-      line-height: 1.7;
-      color: var(--ink-soft);
-    }
-    .explaining span {
-      background-image: linear-gradient(var(--rose), var(--rose));
-      background-repeat: no-repeat;
-      background-position: 0 58%;
-      background-size: 100% 1.5px;
-      -webkit-box-decoration-break: clone;
-      box-decoration-break: clone;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(3.5rem, 13vw, 8.5rem);
-      font-weight: 500;
-      line-height: 0.95;
-      letter-spacing: -0.02em;
-    }
-    .h1-second {
-      display: block;
-      font-style: italic;
-      font-weight: 400;
-    }
-
-    .offer {
-      margin-top: clamp(2.5rem, 6vw, 4rem);
-      max-width: var(--measure);
-    }
-    .offer p { margin: 0 0 1.5rem; }
-    .button {
-      display: inline-block;
-      padding: 0.85rem 1.6rem;
-      background: var(--ink);
-      color: var(--paper);
-      font-size: 1.0625rem;
-      text-decoration: none;
-    }
-    .button:hover { background: var(--wine); text-decoration: none; }
-    .fine { font-size: 0.9375rem; color: var(--ink-soft); margin-top: 0.75rem; }
-
-    /* Load moment: the explanation gets crossed out, then the refusal arrives */
+    .grain svg { width: 100%; height: 100%; display: block; }
     @media (prefers-reduced-motion: no-preference) {
-      .explaining span { animation: strike 2.4s cubic-bezier(.6,0,.3,1) 0.6s both; }
-      h1 { animation: arrive 0.9s ease-out 3.1s both; }
-      @keyframes strike { from { background-size: 0% 1.5px; } to { background-size: 100% 1.5px; } }
-      @keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+      .atmos { animation: candle 12s ease-in-out infinite alternate; }
+      @keyframes candle { from { opacity: 0.7; } to { opacity: 1; } }
+    }
+    .vignette {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(0,0,0,0.55) 100%);
+    }
+    .stage { position: relative; z-index: 1; text-shadow: 0 1px 14px rgba(20,5,9,0.65); }
+
+    /* Scenes: full-bleed film and stills that crossfade behind each moment */
+    .scenes { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .scene {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 2.8s ease;
+    }
+    .scene.is-on { opacity: var(--scene-o, 0.9); }
+    .scene[data-scene="smoke"] { --scene-o: 0.5; }
+    .scenes::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(20,5,9,0.78) 0%, rgba(20,5,9,0.3) 50%, rgba(20,5,9,0) 100%),
+        linear-gradient(0deg, rgba(20,5,9,0.55) 0%, transparent 35%);
     }
 
-    /* Sections with marginal headings */
-    .section {
-      display: grid;
-      grid-template-columns: var(--margin-col) minmax(0, 1fr);
-      gap: var(--gutter);
-      padding: clamp(3rem, 7vw, 5rem) 0;
-      border-top: 1px solid rgba(74, 20, 32, 0.25);
+    /* Framed images inside rooms */
+    .plate { margin: 0; position: relative; overflow: hidden; max-width: 100%; }
+    .plate img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 40%; }
+    /* A doorway: arched top, the floor falling away into shadow */
+    .plate-arch {
+      border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+      -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+              mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
     }
-    .section h2 {
-      margin: 0;
-      font-size: 1.375rem;
-      font-style: italic;
+    @media (prefers-reduced-motion: no-preference) {
+      .plate img { animation: drift 26s ease-in-out infinite alternate; }
+      @keyframes drift {
+        from { transform: scale(1.03) translate(0, 0); }
+        to { transform: scale(1.1) translate(-1.5%, -1.2%); }
+      }
+    }
+    .room-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: center;
+    }
+    .room-split.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .room-split.flip .plate { order: -1; }
+    .plate-tall { aspect-ratio: 3 / 4; }
+    .plate-wide { aspect-ratio: 16 / 9; max-width: 50rem; margin-bottom: -2rem; }
+    .plate-low { aspect-ratio: 5 / 4; }
+
+    /* Ink: text bleeds into the page instead of sliding in */
+    .ink { opacity: 0; filter: blur(7px); transition: opacity var(--fade) ease, filter calc(var(--fade) * 1.2) ease; }
+    .ink.is-in { opacity: 1; filter: blur(0); }
+    .dissolve { opacity: 0 !important; filter: blur(8px) !important; transition: opacity 1.4s ease, filter 1.4s ease !important; }
+
+    /* One canvas, one thought */
+    .canvas {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem var(--gutter);
+      max-width: 52rem;
+      margin: 0 auto;
+    }
+
+    /* Threshold */
+    .wordmark { font-style: italic; font-size: 1.25rem; margin: 0 0 3rem; color: var(--powder-soft); }
+    .threshold h1 {
+      margin: 0 0 3rem;
+      font-size: clamp(2.5rem, 7vw, 4.75rem);
       font-weight: 400;
-      line-height: 1.3;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      max-width: 16ch;
     }
-    .section-body { max-width: var(--measure); }
-    .section-body > p:first-child { margin-top: 0; }
+    .doors { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; align-items: baseline; }
+    .door {
+      background: none; border: 0; padding: 0.4rem 0; cursor: pointer;
+      font-size: 1.25rem;
+      border-bottom: 1px solid var(--powder-soft);
+    }
+    .door:hover { border-bottom-color: var(--powder); }
+    .door-quiet { font-size: 1rem; color: var(--powder-soft); border-bottom-color: transparent; }
+    .door-quiet:hover { border-bottom-color: var(--powder-soft); }
+    .return-note { margin: 0 0 2rem; font-style: italic; color: var(--powder-soft); }
 
-    /* Book band */
-    .book-band { background: var(--wine); color: var(--powder); }
-    .book-band .section { border-top: 0; }
-    .book {
+    /* Ritual of declarations */
+    .ritual .lead { margin: 0 0 0.5rem; font-size: clamp(1.75rem, 4.5vw, 2.75rem); font-weight: 400; line-height: 1.15; }
+    .ritual .how { margin: 0 0 3rem; font-size: 1rem; color: var(--powder-soft); font-style: italic; }
+    .claims { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
+    .claim {
       display: grid;
-      grid-template-columns: 13rem minmax(0, 1fr);
-      gap: clamp(1.5rem, 4vw, 3rem);
-      align-items: start;
-      max-width: none;
-    }
-    .book img {
-      display: block;
+      grid-template-columns: 2.75rem 1fr;
+      gap: 1.25rem;
+      align-items: center;
       width: 100%;
-      height: auto;
-      box-shadow: 0 1px 0 rgba(0,0,0,.4), 12px 14px 0 rgba(0,0,0,.25);
+      text-align: left;
+      background: none; border: 0; padding: 0.25rem 0;
+      cursor: pointer;
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+      font-size: clamp(1.25rem, 3vw, 1.625rem);
+      line-height: 1.35;
+      color: var(--powder-soft);
+      transition: color 0.6s ease;
     }
-    .book h3 {
-      margin: 0 0 0.25rem;
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      font-weight: 500;
-      line-height: 1.1;
+    .claim:hover, .claim.is-holding, .claim:focus-visible { color: var(--powder); }
+    .ring { width: 2.75rem; height: 2.75rem; }
+    .ring circle { fill: none; stroke-width: 2; }
+    .ring .track { stroke: rgba(242, 230, 225, 0.25); }
+    .ring .fill {
+      stroke: var(--candle);
+      stroke-dasharray: 113.1;
+      stroke-dashoffset: 113.1;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
     }
-    .book .subtitle { margin: 0 0 1.25rem; font-style: italic; color: var(--powder-soft); }
-    .book p { max-width: 30rem; }
-    .book a { color: var(--powder); }
+    .sound-toggle {
+      position: fixed; z-index: 11;
+      top: calc(1rem + env(safe-area-inset-top, 0px));
+      right: max(1rem, env(safe-area-inset-right, 0px));
+      background: rgba(20, 5, 9, 0.55); border: 1px solid rgba(242, 230, 225, 0.25);
+      padding: 0.45rem 0.85rem; cursor: pointer;
+      font-size: 0.875rem; font-style: italic; color: var(--powder-soft);
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .sound-toggle:hover { color: var(--powder); border-color: rgba(242, 230, 225, 0.5); }
+    .sound-toggle .wave { width: 1.1rem; height: 0.8rem; }
+    .sound-toggle .wave path { stroke: currentColor; fill: none; stroke-width: 1.4; stroke-linecap: round; }
+    .sound-toggle[aria-pressed="false"] .wave .on { display: none; }
+    .sound-toggle[aria-pressed="true"] .wave .off { display: none; }
+    .ritual-nav { display: flex; gap: 2.5rem; margin-top: 4rem; }
+    .ritual-nav .skip { margin-top: 0; }
+    .reading-nav { display: flex; align-items: baseline; gap: 2rem; flex-wrap: wrap; }
+    .skip { margin-top: 4rem; font-size: 0.9375rem; color: var(--powder-soft); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.22em; align-self: flex-start; }
 
-    /* Ritual price list */
-    .rituals { list-style: none; margin: 1.5rem 0 0; padding: 0; }
-    .rituals li { margin: 0 0 1.75rem; }
-    .ritual-line {
-      display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
-      font-size: 1.375rem;
+    /* Reading */
+    .reading .echo { margin: 0 0 0.6rem; font-style: italic; font-size: clamp(1.25rem, 3vw, 1.625rem); line-height: 1.4; color: var(--powder-soft); }
+    .reading .verdict { margin: 2.75rem 0 0.75rem; font-size: clamp(2rem, 5.5vw, 3.5rem); line-height: 1.1; font-weight: 400; }
+    .reading .why { margin: 0 0 2.5rem; max-width: 34rem; }
+    .press {
+      align-self: flex-start;
+      background: var(--powder); color: var(--oxblood);
+      border: 0; padding: 0.95rem 1.75rem; cursor: pointer;
+      font-size: 1.0625rem;
+      box-shadow: 0 3px 0 #8C6F69;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-    .ritual-line a { text-decoration: none; font-weight: 500; }
-    .ritual-line a:hover { text-decoration: underline; }
-    .leader {
-      flex: 1;
-      height: 2px;
-      background-image: radial-gradient(circle, var(--ink-soft) 1px, transparent 1.2px);
-      background-size: 7px 2px;
-      background-repeat: repeat-x;
-      transform: translateY(-0.3em);
-      min-width: 1.5rem;
-    }
-    .price { font-variant-numeric: lining-nums tabular-nums; }
-    .ritual-desc { margin: 0.25rem 0 0; font-size: 1.0625rem; color: var(--ink-soft); max-width: 28rem; }
+    .press:active { transform: translateY(3px); box-shadow: 0 0 0 #8C6F69; }
 
-    footer {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding: 2rem 0 3rem;
-      border-top: 1px solid rgba(74, 20, 32, 0.25);
-      font-size: 0.9375rem;
-      color: var(--ink-soft);
+    /* The house */
+    .house { padding-bottom: 10rem; }
+    .room {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 18vh var(--gutter) 10vh;
+      max-width: 72rem;
+      margin: 0 auto;
+    }
+    .room-name {
+      margin: 0 0 2rem;
+      font-size: clamp(2.25rem, 6.5vw, 4.25rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+    .room-name em { font-weight: 400; }
+    .room p { max-width: 34rem; margin: 0 0 1.25rem; }
+    .room .quiet { color: var(--powder-soft); font-size: 1rem; }
+    .yours { font-style: italic; color: var(--candle); margin: 0 0 1.5rem; font-size: 1.0625rem; }
+    .price { font-variant-numeric: lining-nums; color: var(--powder-soft); }
+    /* Plain terms beneath the invitation: what she receives, the price, what happens next */
+    .terms {
+      display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1.25rem;
+      margin: 1.75rem 0 1.25rem; padding-top: 1rem; max-width: 34rem;
+      border-top: 1px solid rgba(242, 230, 225, 0.18);
+      font-size: 1rem; line-height: 1.5;
+    }
+    .terms dt { color: var(--powder-soft); font-style: italic; }
+    .terms dd { margin: 0; font-variant-numeric: lining-nums; }
+    .door-alt { margin: 2rem 0 0; }
+    .take {
+      display: inline-block; margin-top: 1rem;
+      font-size: 1.125rem;
+    }
+    .been-here { font-size: 0.9375rem; color: var(--powder-soft); font-style: italic; }
+
+    .library { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+    .library img { width: 100%; height: auto; display: block; box-shadow: 18px 22px 0 rgba(0,0,0,0.35); }
+
+
+    /* Midnight room */
+    .midnight-line { font-size: clamp(1.75rem, 4.5vw, 2.75rem); line-height: 1.25; max-width: 22ch; margin: 1rem 0 1.5rem; font-style: italic; }
+    .locked { color: var(--powder-soft); font-style: italic; }
+
+    /* Request overlay */
+    .request {
+      position: fixed; inset: 0; z-index: 10;
+      background: #0B0306;
+      overflow-y: auto;
+    }
+    .request .canvas { max-width: 44rem; }
+    .request label { display: block; font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 1.2; margin: 0 0 1.5rem; }
+    .request .hint { margin: -0.75rem 0 1.5rem; font-size: 1rem; color: var(--powder-soft); font-style: italic; }
+    .request textarea, .request input[type="email"] {
+      width: 100%;
+      background: transparent;
+      border: 0; border-bottom: 1px solid var(--powder-soft);
+      color: var(--powder);
+      font: inherit; font-size: 1.25rem;
+      padding: 0.5rem 0;
+      resize: none;
+    }
+    .request textarea:focus, .request input:focus { outline: none; border-bottom-color: var(--candle); }
+    .request .row { display: flex; gap: 2rem; align-items: baseline; margin-top: 2.5rem; }
+    .linkish { background: none; border: 0; padding: 0; cursor: pointer; color: var(--powder-soft); text-decoration: underline; text-underline-offset: 0.22em; font-size: 1rem; }
+    .request .error { color: var(--candle); font-size: 1rem; margin-top: 1rem; min-height: 1.5em; }
+
+    footer.sign-off {
+      padding: 6rem var(--gutter) 3rem;
+      max-width: 62rem; margin: 0 auto;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem;
+      font-size: 0.9375rem; color: var(--powder-soft);
     }
 
     @media (max-width: 720px) {
-      .section { grid-template-columns: 1fr; gap: 1rem; }
-      .book { grid-template-columns: 1fr; }
-      .book img { max-width: 12rem; }
-      .masthead nav { gap: 1rem; }
-      .ritual-line { font-size: 1.1875rem; }
-    }
-    @media (max-width: 400px) {
-      .masthead { flex-direction: column; gap: 0.5rem; }
+      .room-split, .room-split.flip { grid-template-columns: 1fr; }
+      .room-split .plate { order: -1; max-width: 22rem; }
+      .scenes::after { background: linear-gradient(0deg, rgba(20,5,9,0.85) 0%, rgba(20,5,9,0.45) 55%, rgba(20,5,9,0.15) 100%); }
+      .library { grid-template-columns: 1fr; }
+      .library img { max-width: 12rem; }
+      .room { padding-top: 14vh; }
+      }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root { --fade: 0.01s; }
+      .ink { filter: none; }
+      body { transition: none; }
     }
   </style>
 </head>
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4TPDJ5K" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
-  <div class="page">
-    <header class="masthead">
-      <a class="wordmark" href="/">Cherie Linda</a>
-      <nav aria-label="Main">
-        <a href="#book">Book</a>
-        <a href="#rituals">Rituals</a>
-        <a href="https://cherielinda.substack.com">Letters</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero">
-        <p class="explaining" aria-hidden="true"><span>I'd love to, honestly, and I feel terrible even saying this, but this week has been a lot, and I already told my sister I'd help her, and I just don't think I can, unless you really need me, in which case I could probably move some things around if—</span></p>
-        <h1>I don't argue.<span class="h1-second">I don't explain.</span></h1>
-
-        <div class="offer">
-          <p>When no feels too harsh and explaining feels exhausting, say one of these instead. Five phrases, free, and you'll have them in two minutes.</p>
-          <a class="button" href="https://pensight.com/x/cherielinda/boundary-vault" data-track="boundary-vault">Get the five phrases</a>
-          <p class="fine">They're called the Boundary Vault. No course, no call, just the phrases.</p>
-        </div>
-      </section>
-    </main>
+  <div class="atmos" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#grain)"/>
+    </svg>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="scenes" aria-hidden="true">
+    <video class="scene" data-scene="threshold" muted loop playsinline preload="auto" poster="media/threshold.jpg"><source src="media/threshold.mp4" type="video/mp4"></video>
+    <video class="scene" data-scene="smoke" muted loop playsinline preload="none" poster="media/smoke.jpg"><source src="media/smoke.mp4" type="video/mp4"></video>
+    <video class="scene" data-scene="inner-daughter" muted loop playsinline preload="none" poster="media/inner-daughter.jpg"><source src="media/inner-daughter.mp4" type="video/mp4"></video>
+    <video class="scene" data-scene="velvet" muted loop playsinline preload="none" poster="media/velvet.jpg"><source src="media/velvet.mp4" type="video/mp4"></video>
   </div>
 
-  <div class="book-band" id="book">
-    <div class="page">
-      <section class="section">
-        <h2>The book</h2>
-        <div class="section-body book">
-          <img src="/book_cover.jpg" width="1600" height="2560" alt="Cover of I Don't Argue by Cherie Linda">
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" hidden>
+    <svg class="wave" viewBox="0 0 22 16" aria-hidden="true"><path class="on" d="M1 8c3-6 5-6 7 0s4 6 7 0 4-6 6 0"/><path class="off" d="M1 8h20"/></svg>
+    <span id="sound-label">Turn sound on</span>
+  </button>
+
+  <main class="stage">
+
+    <!-- Threshold -->
+    <section class="canvas threshold" id="threshold" aria-labelledby="t-title">
+      <p class="wordmark ink">Cherie Linda</p>
+      <p class="return-note ink" id="return-note" hidden></p>
+      <h1 class="ink" id="t-title">You don't have to explain why you're here.</h1>
+      <div class="doors ink">
+        <button class="door" data-door="sound">Enter with sound</button>
+        <button class="door" data-door="silence">Enter in silence</button>
+      </div>
+      <p class="door-alt ink"><button class="door door-quiet" type="button" id="to-rooms">Or go straight to the rooms</button></p>
+    </section>
+
+    <!-- Declarations -->
+    <section class="canvas ritual" id="ritual" hidden aria-live="polite">
+      <h2 class="lead ink" id="r-lead"></h2>
+      <p class="how ink">Press and hold the one that is yours.</p>
+      <ul class="claims" id="r-claims"></ul>
+      <div class="ritual-nav ink"><button class="skip" id="r-back" type="button">Back</button><button class="skip" id="r-skip" type="button">Go straight in</button></div>
+    </section>
+
+    <!-- Reading -->
+    <section class="canvas reading" id="reading" hidden aria-live="polite">
+      <div id="echoes"></div>
+      <h2 class="verdict ink" id="verdict"></h2>
+      <p class="why ink" id="why"></p>
+      <div class="reading-nav ink"><button class="press" id="enter-house">Go in</button><button class="linkish" id="reading-back" type="button">Back</button></div>
+    </section>
+
+    <!-- The house -->
+    <div class="house" id="house" hidden>
+
+      <section class="room" id="vestibule" data-depth="0.05" data-scene="none">
+        <div class="room-split">
           <div>
-            <h3>I Don't Argue</h3>
-            <p class="subtitle">For women who are done explaining themselves</p>
-            <p>You don't owe anyone a closing argument. This is the thinking behind everything else here: why the explaining started, what it costs you, and what it feels like to stop.</p>
-            <p><a href="https://www.amazon.com/Dont-Argue-Women-Explaining-Themselves-ebook/dp/B0FXT4JXV8" data-track="product-book">Read it on Kindle</a></p>
+            <h2 class="room-name ink">The vestibule</h2>
+            <p class="ink">Leave something at the door. Five phrases for when no feels too harsh and explaining feels like a debt. They're free.</p>
+            <dl class="terms ink"><dt>Inside</dt><dd>Five short phrases, as a PDF</dd><dt>Price</dt><dd>Free</dd><dt>Next</dt><dd>Opens Pensight, where you download it</dd></dl>
+            <a class="take ink" href="https://pensight.com/x/cherielinda/boundary-vault" data-track="boundary-vault">Take the five phrases</a>
+          </div>
+          <figure class="plate plate-tall plate-arch ink"><img style="object-position: 64% 30%" src="media/vestibule.jpg" alt="A woman with her eyes closed, one hand resting on her chest" loading="lazy"></figure>
+        </div>
+      </section>
+
+      <section class="room" id="library" data-depth="0.18" data-scene="none">
+        <div class="library">
+          <img class="ink" src="book_cover.jpg" width="1600" height="2560" alt="Cover of I Don't Argue by Cherie Linda" loading="lazy">
+          <div>
+            <h2 class="room-name ink">The library</h2>
+            <p class="ink"><em>I Don't Argue.</em> For women who are done explaining themselves.</p>
+            <p class="ink">You don't owe anyone a closing argument. Everything else in this house begins here.</p>
+            <dl class="terms ink"><dt>Format</dt><dd>Kindle ebook</dd><dt>Next</dt><dd>Opens Amazon</dd></dl>
+            <a class="take ink" href="https://www.amazon.com/Dont-Argue-Women-Explaining-Themselves-ebook/dp/B0FXT4JXV8" data-track="product-book">Read it on Kindle</a>
           </div>
         </div>
       </section>
+
+      <section class="room" id="sacred-no" data-depth="0.32" data-scene="none">
+        <div class="room-split flip">
+          <figure class="plate plate-tall plate-arch ink"><img src="media/sacred-no.jpg" alt="A woman in silhouette, in profile, lit in rose and amber" loading="lazy"></figure>
+          <div>
+            <p class="yours ink" hidden>This one is yours.</p>
+            <h2 class="room-name ink">The Sacred No</h2>
+            <p class="ink">For the yes you've been saying in someone else's voice. A guided audio practice, a ritual guide, and the words for no when no has always cost you something.</p>
+            <dl class="terms ink"><dt>Inside</dt><dd>A ritual guide (PDF), a guided audio practice (MP3), journal prompts and boundary affirmations</dd><dt>Price</dt><dd>$147, once</dd><dt>Next</dt><dd>Instant download from Pensight</dd></dl>
+            <a class="take ink" href="https://pensight.com/x/cherielinda/the-sacred-no" data-track="product-sacred-no">Receive The Sacred No</a>
+            <p class="been-here ink" hidden>You've been here before.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="room" id="inner-daughter" data-depth="0.44" data-scene="inner-daughter">
+        <p class="yours ink" hidden>This one is yours.</p>
+        <h2 class="room-name ink">The Inner Daughter</h2>
+        <p class="ink">For the one who became the adult too early. An audio journey called <em>You Were Always the Child</em>, a guided video, and a ritual guide for setting it down.</p>
+        <dl class="terms ink"><dt>Inside</dt><dd>A ritual guide (PDF) with prompts for release and reparenting, a captioned guided video, and the audio journey <em>You Were Always the Child</em> (MP3)</dd><dt>Price</dt><dd>$297, once</dd><dt>Next</dt><dd>Instant download from Pensight</dd></dl>
+        <a class="take ink" href="https://pensight.com/x/cherielinda/inner-daughter" data-track="product-inner-daughter">Receive The Inner Daughter</a>
+        <p class="been-here ink" hidden>You've been here before.</p>
+      </section>
+
+      <section class="room" id="velvet-room" data-depth="0.58" data-scene="velvet">
+        <p class="yours ink" hidden>This one is yours.</p>
+        <h2 class="room-name ink">The Velvet Room</h2>
+        <p class="ink">Five audio rituals and five ritual videos, among them <em>The Inner No</em>, <em>The Sacred Closure</em>, and <em>Energy Alchemy</em>. Both ritual guides are inside. Everything, kept in one place.</p>
+
+        <dl class="terms ink"><dt>Inside</dt><dd>Five audio rituals (MP3), five ritual videos (MP4), and both ritual guides (PDF)</dd><dt>Price</dt><dd>$497, once. The two guides alone are $444.</dd><dt>Next</dt><dd>Delivered through Pensight</dd></dl>
+        <a class="take ink" href="https://pensight.com/x/cherielinda/the-velvet-room" data-track="product-velvet-room">Enter The Velvet Room</a>
+        <p class="been-here ink" hidden>You've been here before.</p>
+      </section>
+
+      <section class="room" id="membership" data-depth="0.7" data-scene="none">
+        <div class="room-split">
+          <div>
+            <p class="yours ink" hidden>This one is yours.</p>
+            <h2 class="room-name ink">The room that changes</h2>
+            <p class="ink">Something new is left here each month, only for the women who hold a key. A new ritual, guides for resetting your body and your calendar, and two questions a month that I answer myself.</p>
+            <dl class="terms ink"><dt>Inside</dt><dd>A new members-only audio ritual each month, guides for your body and your calendar, two questions a month answered directly, private drops and early access</dd><dt>Price</dt><dd>$97 a month, renewing monthly</dd><dt>Next</dt><dd>Join on Pensight</dd></dl>
+            <a class="take ink" href="https://pensight.com/x/cherielinda" data-track="product-membership">Take a key</a>
+            <p class="been-here ink" hidden>You've been here before.</p>
+          </div>
+          <figure class="plate plate-tall plate-arch ink"><img src="media/membership.jpg" alt="A woman's profile in silhouette against warm light" loading="lazy"></figure>
+        </div>
+      </section>
+
+      <section class="room" id="midnight" data-depth="0.84" data-scene="none">
+        <h2 class="room-name ink">The midnight room</h2>
+        <div id="midnight-open" hidden>
+          <p class="quiet ink">Tonight's line.</p>
+          <p class="midnight-line ink" id="midnight-line"></p>
+          <p class="quiet ink">It changes every night. The room closes at four.</p>
+        </div>
+        <p class="locked ink" id="midnight-locked">This room opens after dark. Come back after nine.</p>
+      </section>
+
+      <section class="room" id="private" data-depth="1" data-scene="none">
+        <div class="room-split flip">
+          <figure class="plate plate-tall plate-arch ink"><img style="object-position: 38% 22%" src="media/private.jpg" alt="Close on a woman's lips and jaw in soft gold light" loading="lazy"></figure>
+          <div>
+            <p class="yours ink" hidden>This one is yours.</p>
+            <h2 class="room-name ink">The private room</h2>
+            <p class="ink">Tell me the moment you're in. I'll record a ritual for it, five to ten minutes in my voice, and send it only to you.</p>
+            <dl class="terms ink"><dt>Inside</dt><dd>One audio ritual, five to ten minutes, made for your moment</dd><dt>Price</dt><dd>$697</dd><dt>Next</dt><dd>Send a short request here. Your ritual arrives by email within a few days.</dd></dl>
+            <button class="press ink" id="open-request">Make a request</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="sign-off">
+        <span>Letters, when I write them, <a href="https://cherielinda.substack.com" data-track="substack-footer">on Substack</a></span>
+        <a href="mailto:hello@cherielinda.com">hello@cherielinda.com</a>
+        <span>© 2026 Cherie Linda</span>
+      </footer>
     </div>
-  </div>
+  </main>
 
-  <div class="page">
-    <section class="section" id="rituals">
-      <h2>Rituals</h2>
-      <div class="section-body">
-        <p>Practices you keep and come back to whenever the old habit of explaining shows up.</p>
-        <ul class="rituals">
-          <li>
-            <div class="ritual-line"><a href="https://pensight.com/x/cherielinda/the-sacred-no" data-track="product-sacred-no">The Sacred No</a><span class="leader" aria-hidden="true"></span><span class="price">$147</span></div>
-            <p class="ritual-desc">A guided audio practice and ritual guide for saying no without guilt, shame, or a reason.</p>
-          </li>
-          <li>
-            <div class="ritual-line"><a href="https://pensight.com/x/cherielinda/inner-daughter" data-track="product-inner-daughter">The Inner Daughter</a><span class="leader" aria-hidden="true"></span><span class="price">$297</span></div>
-            <p class="ritual-desc">An audio journey, guided video, and ritual guide for the one who always had to be the strong one.</p>
-          </li>
-          <li>
-            <div class="ritual-line"><a href="https://pensight.com/x/cherielinda/the-velvet-room" data-track="product-velvet-room">The Velvet Room</a><span class="leader" aria-hidden="true"></span><span class="price">$497</span></div>
-            <p class="ritual-desc">Five audio rituals and five ritual videos, with both ritual guides included.</p>
-          </li>
-          <li>
-            <div class="ritual-line"><a href="https://pensight.com/x/cherielinda/custom-audio" data-track="product-private-whisper">Private Ritual Whisper</a><span class="leader" aria-hidden="true"></span><span class="price">$697</span></div>
-            <p class="ritual-desc">Tell me your moment. I'll record a ritual for it, in my voice, and send it to you privately.</p>
-          </li>
-          <li>
-            <div class="ritual-line"><a href="https://pensight.com/x/cherielinda" data-track="product-membership">The Velvet Room Membership</a><span class="leader" aria-hidden="true"></span><span class="price">$97/mo</span></div>
-            <p class="ritual-desc">A new members-only ritual each month, plus two questions a month answered directly.</p>
-          </li>
-        </ul>
-        <p><a href="https://pensight.com/x/cherielinda">See everything in the shop</a></p>
+  <!-- Private request: one thought per screen -->
+  <div class="request" id="request" hidden role="dialog" aria-modal="true" aria-label="Request a private ritual">
+    <form class="canvas" id="request-form" novalidate>
+      <div class="q" data-q="0">
+        <label for="q-moment" class="ink">What moment are you in?</label>
+        <p class="hint ink">Say as much or as little as you like. No one reads this but me.</p>
+        <textarea id="q-moment" rows="4" class="ink"></textarea>
       </div>
-    </section>
-
-    <section class="section" id="letters">
-      <h2>Letters</h2>
-      <div class="section-body">
-        <p>Sometimes I write to you directly. <a href="https://cherielinda.substack.com" data-track="substack-footer">Get the letters on Substack</a>.</p>
+      <div class="q" data-q="1" hidden>
+        <label for="q-never" class="ink">Is there anything I should never say to you?</label>
+        <p class="hint ink">A word, a name, a phrase. You can leave this empty.</p>
+        <textarea id="q-never" rows="3" class="ink"></textarea>
       </div>
-    </section>
-
-    <footer>
-      <span>© 2026 Cherie Linda</span>
-      <a href="mailto:hello@cherielinda.com">hello@cherielinda.com</a>
-    </footer>
+      <div class="q" data-q="2" hidden>
+        <label for="q-email" class="ink">Where should it find you?</label>
+        <input type="email" id="q-email" autocomplete="email" class="ink">
+      </div>
+      <div class="q" data-q="3" hidden>
+        <label for="q-final" class="ink">Your request is ready.</label>
+        <p class="hint ink">Send it to hello@cherielinda.com. Copy it, or open it in your email.</p>
+        <textarea id="q-final" rows="7" readonly class="ink"></textarea>
+        <div class="row ink">
+          <button type="button" class="press" id="q-copy">Copy my request</button>
+          <a id="q-mail" href="mailto:hello@cherielinda.com">Open in email</a>
+          <button type="button" class="linkish" id="q-done">Leave the room</button>
+        </div>
+      </div>
+      <p class="error" id="q-error" role="alert"></p>
+      <div class="row" id="q-row">
+        <button type="submit" class="press" id="q-next">Continue</button>
+        <button type="button" class="linkish" id="q-close">Leave the room</button>
+      </div>
+    </form>
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      if (typeof gtag !== 'function') return;
-      document.querySelectorAll('[data-track]').forEach(function (link) {
-        link.addEventListener('click', function () {
-          gtag('event', 'click', { event_category: 'CTA', event_label: link.getAttribute('data-track') });
+  (function () {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var $ = function (s) { return document.querySelector(s); };
+
+    /* ---------- Memory, kept in her own browser only ---------- */
+    var memory = { visits: 0, claims: [], room: null, seen: [] };
+    try { memory = Object.assign(memory, JSON.parse(localStorage.getItem('cl-house') || '{}')); } catch (e) {}
+    function remember() { try { localStorage.setItem('cl-house', JSON.stringify(memory)); } catch (e) {} }
+    memory.visits += 1; remember();
+
+    /* ---------- Atmosphere ---------- */
+    var depthColors = [[58,15,25],[42,12,18],[26,7,12],[12,3,6]];
+    function setDepth(d) {
+      d = Math.max(0, Math.min(1, d));
+      var seg = d * (depthColors.length - 1), i = Math.min(Math.floor(seg), depthColors.length - 2), t = seg - i;
+      var c = depthColors[i].map(function (v, k) { return Math.round(v + (depthColors[i + 1][k] - v) * t); });
+      document.body.style.backgroundColor = 'rgb(' + c.join(',') + ')';
+      sound.depth(d);
+    }
+
+    /* ---------- Sound: a room tone, only after she chooses it ---------- */
+    // One house, not eight soundtracks: a single room tone that shifts slightly from room to room.
+    var sound = (function () {
+      var ctx = null, master, bed, warmth, room, verb, on = false, muted = false, ducked = false, tone = 0.4;
+      // Which room tone to use: 'chord' (a warm held E major chord) or 'air' (room air only, no pitch)
+      var BED = 'chord';
+      var BED_URL = 'audio/room-tone-' + BED + '.mp3', PAD = 0.5, LOOP = 64, BASE = 0.6;
+      // E major: used once, for the two notes when the reading appears
+      var chord = [164.81, 246.94, 311.13, 415.30, 369.99];
+      // per room: level, how much top end is let through, and how often a candle ticks
+      var ROOMS = {
+        door:            { level: 1.0,  cut: 9000,  ticks: 1.0 },
+        vestibule:       { level: 1.0,  cut: 11000, ticks: 1.0 },
+        library:         { level: 0.85, cut: 6000,  ticks: 0.8 },
+        'sacred-no':     { level: 0.85, cut: 5500,  ticks: 0.8 },
+        'inner-daughter':{ level: 0.85, cut: 5500,  ticks: 0.8 },
+        'velvet-room':   { level: 0.75, cut: 3200,  ticks: 0.35 },
+        membership:      { level: 0.75, cut: 3500,  ticks: 0.5 },
+        midnight:        { level: 0.25, cut: 1800,  ticks: 0 },
+        'private':       { level: 0.55, cut: 2600,  ticks: 0.3 }
+      };
+      var current = ROOMS.door;
+      function impulse(sec) {
+        var n = Math.floor(ctx.sampleRate * sec), buf = ctx.createBuffer(2, n, ctx.sampleRate);
+        for (var c = 0; c < 2; c++) { var d = buf.getChannelData(c); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); }
+        return buf;
+      }
+      function start() {
+        if (on) return;
+        try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+        master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+        warmth = ctx.createBiquadFilter(); warmth.type = 'lowpass'; warmth.frequency.value = current.cut; warmth.Q.value = 0.5;
+        room = ctx.createGain(); room.gain.value = current.level;
+        bed = ctx.createGain(); bed.gain.value = 0;
+        bed.connect(warmth); warmth.connect(room); room.connect(master);
+        verb = ctx.createConvolver(); verb.buffer = impulse(1.6);
+        var wet = ctx.createGain(); wet.gain.value = 0.3; verb.connect(wet); wet.connect(master);
+        on = true; setLevel();
+        // no chime, no reveal: the quiet simply changes
+        fetch(BED_URL).then(function (r) { return r.arrayBuffer(); })
+          .then(function (data) { return new Promise(function (res, rej) { ctx.decodeAudioData(data, res, rej); }); })
+          .then(function (buf) {
+            var src = ctx.createBufferSource();
+            src.buffer = buf; src.loop = true;
+            src.loopStart = PAD; src.loopEnd = Math.min(PAD + LOOP, buf.duration);
+            src.connect(bed); src.start(0, PAD);
+            bed.gain.setTargetAtTime(BASE, ctx.currentTime, 1.5);
+          })
+          .catch(function () { /* without the room tone, the touches still play */ });
+        setTimeout(candle, 6000);
+      }
+      function setLevel() { if (on) master.gain.setTargetAtTime(muted ? 0 : 0.5 * tone * (ducked ? 0.18 : 1), ctx.currentTime, muted ? 0.35 : 1.5); }
+      function noise(sec) {
+        var n = Math.floor(ctx.sampleRate * sec), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+        for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+        var src = ctx.createBufferSource(); src.buffer = b; return src;
+      }
+      // a tiny wick tick, a few seconds apart, never on a pattern
+      function candle() {
+        if (!on) return;
+        if (!muted && current.ticks > 0 && Math.random() < current.ticks) {
+          var t = ctx.currentTime, count = 1 + (Math.random() < 0.35 ? 1 : 0);
+          for (var j = 0; j < count; j++) {
+            var at = t + j * (0.012 + Math.random() * 0.03);
+            var src = noise(0.004), f = ctx.createBiquadFilter(), g = ctx.createGain();
+            f.type = 'bandpass'; f.frequency.value = 2500 + Math.random() * 2500; f.Q.value = 0.9;
+            g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.05 + Math.random() * 0.05, at + 0.0008); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.004);
+            src.connect(f); f.connect(g); g.connect(master); src.start(at);
+          }
+        }
+        setTimeout(candle, 4000 + Math.random() * 10000);
+      }
+      // felt meeting warm wood: a short, damped, rounded contact
+      function felt(level) {
+        if (!on) return;
+        var t = ctx.currentTime;
+        [[230, 0.07, 1], [610, 0.035, 0.45]].forEach(function (p) {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.setValueAtTime(p[0] * 1.04, t); o.frequency.exponentialRampToValueAtTime(p[0], t + 0.02);
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level * p[2], t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + p[1]);
+          o.connect(g); g.connect(master); o.start(t); o.stop(t + p[1] + 0.02);
         });
+        var src = noise(0.03), lp = ctx.createBiquadFilter(), ng = ctx.createGain();
+        lp.type = 'lowpass'; lp.frequency.value = 2200;
+        ng.gain.setValueAtTime(0.0001, t); ng.gain.exponentialRampToValueAtTime(level * 0.35, t + 0.002); ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.012);
+        src.connect(lp); lp.connect(ng); ng.connect(master); ng.connect(verb); src.start(t);
+      }
+      // a soft electric-piano note
+      function bloom(freq, level, delay) {
+        if (!on) return;
+        var t = ctx.currentTime + (delay || 0);
+        var car = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain(), amp = ctx.createGain();
+        car.frequency.value = freq; mod.frequency.value = freq;
+        mg.gain.setValueAtTime(freq * 1.4, t); mg.gain.exponentialRampToValueAtTime(freq * 0.05, t + 1.6);
+        amp.gain.setValueAtTime(0.0001, t); amp.gain.exponentialRampToValueAtTime(level || 0.08, t + 0.05); amp.gain.exponentialRampToValueAtTime(0.0001, t + 4.5);
+        mod.connect(mg); mg.connect(car.frequency); car.connect(amp); amp.connect(verb); amp.connect(master);
+        car.start(t); mod.start(t); car.stop(t + 4.6); mod.stop(t + 4.6);
+      }
+      return {
+        start: start,
+        enabled: function () { return on; },
+        audible: function () { return on && !muted; },
+        duck: function (d) { ducked = d; setLevel(); },
+        mute: function (m) {
+          muted = m;
+          if (on && ctx.state === 'suspended' && !m) ctx.resume();
+          setLevel();
+        },
+        level: function (v) { tone = v; setLevel(); },
+        depth: function () {},
+        // a slight shift of the same room tone, never a new soundtrack
+        room: function (id) {
+          current = ROOMS[id] || ROOMS.door;
+          if (!on) return;
+          room.gain.setTargetAtTime(current.level, ctx.currentTime, 2.5);
+          warmth.frequency.setTargetAtTime(current.cut, ctx.currentTime, 2.5);
+        },
+        // pressing a control
+        touch: function () { felt(0.05); },
+        // claiming a declaration: one damped contact, not a reward
+        claim: function () { felt(0.11); },
+        // heavy fabric, short and close, at a few chosen thresholds
+        fabric: function () {
+          if (!on) return;
+          var t = ctx.currentTime, src = noise(0.6), f = ctx.createBiquadFilter(), g = ctx.createGain();
+          f.type = 'bandpass'; f.Q.value = 0.9;
+          f.frequency.setValueAtTime(1800, t); f.frequency.exponentialRampToValueAtTime(800, t + 0.5);
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+          src.connect(f); f.connect(g); g.connect(master); src.start(t);
+        },
+        // once only: two notes when her reading appears
+        reading: function () {
+          if (!on) return;
+          bloom(chord[1] * 2, 0.06); bloom(chord[3] * 2, 0.045, 0.32);
+        }
+      };
+    })();
+
+    /* ---------- Scenes ---------- */
+    function setScene(name) {
+      document.querySelectorAll('.scene').forEach(function (el) {
+        var on = el.dataset.scene === name;
+        el.classList.toggle('is-on', on);
+        if (el.tagName !== 'VIDEO') return;
+        if (on && !reduced) { el.preload = 'auto'; var pr = el.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else if (!on) { setTimeout(function () { if (!el.classList.contains('is-on')) el.pause(); }, 3000); }
       });
-      document.querySelectorAll('a[href^="https://pensight.com"], a[href^="https://www.amazon.com"], a[href^="https://cherielinda.substack.com"]').forEach(function (link) {
-        link.addEventListener('click', function () {
-          gtag('event', 'outbound_click', { event_category: 'Outbound Link', event_label: link.href, transport_type: 'beacon' });
-        });
+    }
+
+    /* ---------- Ink reveals ---------- */
+    function inkIn(scope) {
+      var els = (scope || document).querySelectorAll('.ink:not(.is-in)');
+      els.forEach(function (el, i) {
+        if (el.closest('[hidden]')) return;
+        setTimeout(function () { el.classList.add('is-in'); }, reduced ? 0 : 250 + i * 420);
+      });
+    }
+    function swap(fromEl, toEl, then) {
+      var wait = reduced ? 0 : 1400;
+      fromEl.querySelectorAll('.ink').forEach(function (el) { el.classList.add('dissolve'); });
+      setTimeout(function () {
+        fromEl.hidden = true;
+        fromEl.querySelectorAll('.ink').forEach(function (el) { el.classList.remove('dissolve', 'is-in'); });
+        toEl.hidden = false;
+        if (then) then();
+        inkIn(toEl);
+        var focusable = toEl.querySelector('h1, h2, [tabindex="-1"]');
+        if (focusable) { focusable.setAttribute('tabindex', '-1'); focusable.focus({ preventScroll: true }); }
+        window.scrollTo(0, 0);
+      }, wait);
+    }
+
+    /* ---------- Sound switch, always within reach ---------- */
+    var toggle = $('#sound-toggle');
+    function syncToggle() {
+      var hearing = sound.audible();
+      toggle.setAttribute('aria-pressed', hearing ? 'true' : 'false');
+      $('#sound-label').textContent = hearing ? 'Turn sound off' : 'Turn sound on';
+    }
+    toggle.addEventListener('click', function () {
+      if (sound.audible()) { sound.mute(true); }
+      else { sound.start(); sound.mute(false); sound.touch(); }
+      syncToggle();
+    });
+
+    /* ---------- Threshold ---------- */
+    var threshold = $('#threshold');
+    if (memory.visits > 1) {
+      var note = $('#return-note');
+      var names = { 'sacred-no': 'The Sacred No', 'inner-daughter': 'The Inner Daughter', 'velvet-room': 'The Velvet Room', 'membership': 'the room that changes', 'private': 'the private room' };
+      note.textContent = memory.room ? 'Welcome back. Last time, you were drawn to ' + names[memory.room] + '.' : 'Welcome back.';
+      note.hidden = false;
+    }
+    document.querySelectorAll('[data-door]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.dataset.door === 'sound') { sound.start(); sound.mute(false); } else { sound.mute(true); }
+        syncToggle(); toggle.hidden = false;
+        sound.touch();
+        if (memory.claims.length === 4) { swap(threshold, $('#house'), enterHouse); }
+        else { swap(threshold, $('#ritual'), function () { showStage(0); }); }
       });
     });
+    setScene('threshold');
+    inkIn(threshold);
+
+    $('#to-rooms').addEventListener('click', function () {
+      sound.mute(true); syncToggle(); toggle.hidden = false;
+      swap(threshold, $('#house'), enterHouse);
+    });
+
+    /* ---------- Declarations ---------- */
+    var stages = [
+      { lead: 'Something has already ended.', opts: [
+        ['I am done explaining myself to people who have already decided.', 'explain'],
+        ['I am done being the strong one.', 'strong'],
+        ["I am done saying yes in a voice that isn't mine.", 'yes'] ] },
+      { lead: 'What you are keeping now.', opts: [
+        ['I am rebuilding the walls around my time.', 'time'],
+        ['I am coming back into my body.', 'body'],
+        ['I am keeping my peace, even when it disappoints someone.', 'peace'] ] },
+      { lead: 'Where it began.', opts: [
+        ['It began with my mother.', 'mother'],
+        ['It began when I learned to keep everyone comfortable.', 'comfort'],
+        ["I don't need to know where it began. It ends here.", 'ends'] ] },
+      { lead: 'What you want from this house.', opts: [
+        ['Somewhere to return to, month after month.', 'member'],
+        ['All of it, in one place, to keep.', 'velvet'],
+        ['A voice that speaks to my exact moment.', 'whisper'] ] }
+    ];
+    var claims = [], ritual = $('#ritual');
+    var HOLD = reduced ? 900 : 1400, RING = 113.1;
+
+    var current = 0;
+    function ritualTo(n) {
+      ritual.querySelectorAll('.ink').forEach(function (el) { el.classList.add('dissolve'); });
+      setTimeout(function () {
+        ritual.querySelectorAll('.ink').forEach(function (el) { el.classList.remove('dissolve', 'is-in'); });
+        showStage(n); inkIn(ritual);
+      }, reduced ? 0 : 1400);
+    }
+    function showStage(n) {
+      current = n;
+      setScene('smoke');
+      setDepth(n / stages.length * 0.6);
+      $('#r-lead').textContent = stages[n].lead;
+      var list = $('#r-claims'); list.innerHTML = '';
+      stages[n].opts.forEach(function (o) {
+        var li = document.createElement('li');
+        li.innerHTML = '<button class="claim ink" type="button"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="track" cx="22" cy="22" r="18"/><circle class="fill" cx="22" cy="22" r="18"/></svg><span></span></button>';
+        var btn = li.querySelector('button');
+        btn.querySelector('span').textContent = o[0];
+        btn.setAttribute('aria-label', o[0] + ' Press and hold to claim.');
+        bindHold(btn, function () { claim(n, o); });
+        list.appendChild(li);
+      });
+    }
+
+    function bindHold(btn, done) {
+      var fill = btn.querySelector('.fill'), startT = 0, raf = 0, finished = false;
+      function frame(now) {
+        var p = Math.min(1, (now - startT) / HOLD);
+        fill.style.strokeDashoffset = RING * (1 - p);
+        if (p >= 1) { finished = true; btn.classList.remove('is-holding'); done(); return; }
+        raf = requestAnimationFrame(frame);
+      }
+      function begin(e) {
+        if (finished || startT) return;
+        if (e && e.type === 'pointerdown') { try { btn.setPointerCapture(e.pointerId); } catch (x) {} }
+        startT = performance.now(); btn.classList.add('is-holding'); raf = requestAnimationFrame(frame);
+      }
+      function end() {
+        if (finished) return;
+        cancelAnimationFrame(raf); startT = 0; btn.classList.remove('is-holding');
+        fill.style.transition = 'stroke-dashoffset 0.5s ease';
+        fill.style.strokeDashoffset = RING;
+        setTimeout(function () { fill.style.transition = ''; }, 500);
+      }
+      btn.addEventListener('pointerdown', begin);
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { btn.addEventListener(t, end); });
+      btn.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); begin(); } });
+      btn.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') end(); });
+      btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    }
+
+    function claim(n, o) {
+      sound.claim();
+      claims[n] = { text: o[0], key: o[1] };
+      if (n + 1 < stages.length) {
+        ritual.querySelectorAll('.ink').forEach(function (el) { el.classList.add('dissolve'); });
+        setTimeout(function () {
+          ritual.querySelectorAll('.ink').forEach(function (el) { el.classList.remove('dissolve', 'is-in'); });
+          showStage(n + 1); inkIn(ritual);
+        }, reduced ? 0 : 1400);
+      } else {
+        memory.claims = claims; memory.room = roomFor(claims); remember();
+        swap(ritual, $('#reading'), showReading);
+      }
+    }
+    $('#r-back').addEventListener('click', function () {
+      sound.touch();
+      if (current > 0) { ritualTo(current - 1); }
+      else { swap(ritual, threshold, function () { setScene('threshold'); setDepth(0); sound.room('door'); }); }
+    });
+    $('#reading-back').addEventListener('click', function () {
+      sound.touch();
+      swap($('#reading'), ritual, function () { showStage(stages.length - 1); });
+    });
+    $('#r-skip').addEventListener('click', function () { sound.touch(); swap(ritual, $('#house'), enterHouse); });
+
+    /* ---------- Reading ---------- */
+    var rooms = {
+      'sacred-no': ['The Sacred No', 'You have been paying for every no with an explanation. Begin with the ritual that lets it stand on its own.'],
+      'inner-daughter': ['The Inner Daughter', 'You were the strong one long before anyone asked if you could be. Begin where that started.'],
+      'velvet-room': ['The Velvet Room', 'You want the whole of it, kept somewhere you can return without asking. Begin there.'],
+      'membership': ['The room that changes', 'You want somewhere to come back to. Something new will be waiting each month.'],
+      'private': ['The private room', 'Your moment is specific. It deserves a ritual made only for it.']
+    };
+    function roomFor(c) {
+      var want = c[3] && c[3].key;
+      if (want === 'member') return 'membership';
+      if (want === 'whisper') return 'private';
+      if (want === 'velvet') return 'velvet-room';
+      return 'sacred-no';
+    }
+    function sideRoomFor(c) {
+      var keys = c.map(function (x) { return x && x.key; });
+      if (keys.indexOf('strong') > -1 || keys.indexOf('mother') > -1) return 'inner-daughter';
+      return 'sacred-no';
+    }
+    function showReading() {
+      sound.reading();
+      setDepth(0.62);
+      var echoes = $('#echoes'); echoes.innerHTML = '';
+      memory.claims.forEach(function (c) {
+        var p = document.createElement('p'); p.className = 'echo ink'; p.textContent = c.text; echoes.appendChild(p);
+      });
+      var r = rooms[memory.room];
+      $('#verdict').textContent = 'Begin in ' + r[0] + '.';
+      $('#why').textContent = r[1];
+    }
+    $('#enter-house').addEventListener('click', function () { sound.touch(); sound.fabric(); swap($('#reading'), $('#house'), enterHouse); });
+
+    /* ---------- The house ---------- */
+    function enterHouse() {
+      var marks = [];
+      if (memory.room) marks.push(memory.room);
+      if (memory.claims.length === 4) { var side = sideRoomFor(memory.claims); if (marks.indexOf(side) === -1) marks.push(side); }
+      marks.forEach(function (id) { var y = document.querySelector('#' + id + ' .yours'); if (y) y.hidden = false; });
+      (memory.seen || []).forEach(function (id) { var b = document.querySelector('#' + id + ' .been-here'); if (b) b.hidden = false; });
+
+      setupMidnight();
+
+      var roomsEls = document.querySelectorAll('.room');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          inkIn(en.target);
+          setDepth(parseFloat(en.target.dataset.depth));
+          setScene(en.target.dataset.scene || 'none');
+          sound.room(en.target.id);
+          if (memory.seen.indexOf(en.target.id) === -1) { memory.seen.push(en.target.id); remember(); }
+        });
+      }, { threshold: 0.35 });
+      roomsEls.forEach(function (r) { io.observe(r); });
+      inkIn($('#vestibule'));
+    }
+
+    /* ---------- Midnight room ---------- */
+    var lines = [
+      'No is a complete sentence. You may end it there.',
+      'You can be kind and still unavailable.',
+      'Let them be confused. Confusion is not an emergency.',
+      'Silence is also an answer.',
+      'The urge to explain is not an obligation to.',
+      'You may change your mind without a hearing.',
+      'Their discomfort is information, not instruction.',
+      'You can love her and still not pick up.',
+      'Tonight, nothing needs your fixing.',
+      'Leave the door closed. You know who is behind it.',
+      'The answer was no. It will still be no in the morning.',
+      'Rest is not something you earn by exhausting yourself first.',
+      'You do not have to set the table for every conversation.',
+      'You were never the backup plan.'
+    ];
+    function setupMidnight() {
+      var now = new Date(), h = now.getHours();
+      var forced = /[?&]midnight=1/.test(location.search);
+      if (forced || h >= 21 || h < 4) {
+        var d = new Date(now); if (h < 4) d.setDate(d.getDate() - 1);
+        var day = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+        $('#midnight-line').textContent = lines[day % lines.length];
+        $('#midnight-open').hidden = false; $('#midnight-locked').hidden = true;
+      }
+    }
+
+    /* ---------- Private request ---------- */
+    var req = $('#request'), form = $('#request-form'), q = 0, qs = form.querySelectorAll('.q'), err = $('#q-error'), opener = null;
+    $('#open-request').addEventListener('click', function (e) {
+      sound.touch(); sound.fabric(); opener = e.currentTarget;
+      q = 0; qs.forEach(function (el, i) { el.hidden = i !== 0; });
+      $('#q-next').textContent = 'Continue'; err.textContent = ''; $('#q-row').hidden = false; $('#q-copy').textContent = 'Copy my request';
+      req.hidden = false; document.body.style.overflow = 'hidden';
+      inkIn(qs[0]); setTimeout(function () { $('#q-moment').focus(); }, reduced ? 0 : 900);
+    });
+    function closeRequest() { req.hidden = true; document.body.style.overflow = ''; if (opener) opener.focus(); }
+    $('#q-close').addEventListener('click', closeRequest);
+    $('#q-done').addEventListener('click', closeRequest);
+    $('#q-copy').addEventListener('click', function () {
+      var t = $('#q-final'), btn = $('#q-copy');
+      function selected() { t.focus(); t.select(); btn.textContent = 'Selected. Press copy on your keyboard.'; }
+      try {
+        navigator.clipboard.writeText(t.value).then(function () { btn.textContent = 'Copied'; sound.touch(); }, selected);
+      } catch (x) { selected(); }
+    });
+    req.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeRequest(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); err.textContent = '';
+      if (q === 0 && !$('#q-moment').value.trim()) { err.textContent = 'Write a few words about your moment to continue.'; return; }
+      if (q === 2) {
+        var em = $('#q-email').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = 'Enter an email address so the ritual can reach you.'; return; }
+        sound.claim();
+        var body = 'My moment:\n' + $('#q-moment').value.trim() + '\n\nNever say:\n' + ($('#q-never').value.trim() || '(nothing)') + '\n\nSend it to:\n' + em;
+        $('#q-final').value = body;
+        $('#q-mail').href = 'mailto:hello@cherielinda.com?subject=' + encodeURIComponent('A private request') + '&body=' + encodeURIComponent(body);
+        $('#q-row').hidden = true;
+      }
+      sound.touch();
+      var cur = qs[q];
+      cur.querySelectorAll('.ink').forEach(function (el) { el.classList.add('dissolve'); });
+      setTimeout(function () {
+        cur.hidden = true; cur.querySelectorAll('.ink').forEach(function (el) { el.classList.remove('dissolve', 'is-in'); });
+        q += 1; qs[q].hidden = false;
+        if (q === 2) $('#q-next').textContent = 'Send my request';
+        inkIn(qs[q]);
+        setTimeout(function () { var f = qs[q].querySelector('textarea, input'); if (f) f.focus(); }, reduced ? 0 : 900);
+      }, reduced ? 0 : 1400);
+    });
+
+    /* ---------- Analytics ---------- */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-track]');
+      if (a && typeof gtag === 'function') gtag('event', 'click', { event_category: 'CTA', event_label: a.dataset.track });
+    });
+  })();
   </script>
 </body>
 </html>
