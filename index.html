@@ -16,7 +16,7 @@
   <meta name="description" content="You don't have to explain why you're here.">
   <meta name="author" content="Cherie Linda">
   <link rel="canonical" href="https://cherielinda.com">
-  <meta name="theme-color" content="#2A0C12">
+  <meta name="theme-color" content="#101B36">
   <meta property="og:title" content="Cherie Linda">
   <meta property="og:description" content="You don't have to explain why you're here.">
   <meta property="og:image" content="https://cherielinda.com/book_cover.jpg">
@@ -26,16 +26,20 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --powder: #F2E6E1;
-      --powder-soft: #C9AEA9;
-      --rose: #B9707A;
-      --candle: #D9A86C;
-      --oxblood: #4A1420;
-      --bg: #3A0F19;
+      /* Midnight velvet and antique gold, after The Sacred No guide */
+      color-scheme: dark;
+      --powder: #EDE3CC;        /* warm ivory text */
+      --powder-soft: #B3A98F;   /* quiet text */
+      --rose: #C9A45C;
+      --candle: #D4B06A;        /* antique gold */
+      --gold-pale: #E9D6A6;     /* headings */
+      --line: rgba(212, 176, 106, 0.42);
+      --oxblood: #0A1226;
+      --bg: #101B36;
       --fade: 1.8s;
       --gutter: clamp(1.25rem, 5vw, 4rem);
     }
@@ -47,9 +51,9 @@
       min-height: 100vh;
       background: var(--bg);
       color: var(--powder);
-      font-family: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+      font-family: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif;
       font-optical-sizing: auto;
-      font-size: 1.1875rem;
+      font-size: 1.3125rem;
       line-height: 1.65;
       font-feature-settings: "kern", "liga", "onum";
       transition: background-color 2.5s ease;
@@ -68,7 +72,7 @@
       pointer-events: none;
       background:
         radial-gradient(ellipse 55% 45% at 28% 32%, rgba(217, 168, 108, 0.13), transparent 70%),
-        radial-gradient(ellipse 45% 55% at 82% 88%, rgba(185, 112, 122, 0.10), transparent 72%);
+        radial-gradient(ellipse 45% 55% at 82% 88%, rgba(212, 176, 106, 0.07), transparent 72%);
     }
     /* Fine film grain, felt more than seen */
     .grain {
@@ -85,7 +89,7 @@
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background: radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(0,0,0,0.55) 100%);
     }
-    .stage { position: relative; z-index: 1; text-shadow: 0 1px 14px rgba(20,5,9,0.65); }
+    .stage { position: relative; z-index: 1; text-shadow: 0 1px 14px rgba(6,11,26,0.65); }
 
     /* Scenes: full-bleed film and stills that crossfade behind each moment */
     .scenes { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -101,8 +105,8 @@
     .scenes::after {
       content: ""; position: absolute; inset: 0;
       background:
-        linear-gradient(90deg, rgba(20,5,9,0.78) 0%, rgba(20,5,9,0.3) 50%, rgba(20,5,9,0) 100%),
-        linear-gradient(0deg, rgba(20,5,9,0.55) 0%, transparent 35%);
+        linear-gradient(90deg, rgba(6,11,26,0.78) 0%, rgba(6,11,26,0.3) 50%, rgba(6,11,26,0) 100%),
+        linear-gradient(0deg, rgba(6,11,26,0.55) 0%, transparent 35%);
     }
 
     /* Framed images inside rooms */
@@ -167,13 +171,13 @@
       border-bottom: 1px solid var(--powder-soft);
     }
     .door:hover { border-bottom-color: var(--powder); }
-    .door-quiet { font-size: 1rem; color: var(--powder-soft); border-bottom-color: transparent; }
+    .door-quiet { font-size: 1.1rem; color: var(--powder-soft); border-bottom-color: transparent; }
     .door-quiet:hover { border-bottom-color: var(--powder-soft); }
     .return-note { margin: 0 0 2rem; font-style: italic; color: var(--powder-soft); }
 
     /* Ritual of declarations */
     .ritual .lead { margin: 0 0 0.5rem; font-size: clamp(1.75rem, 4.5vw, 2.75rem); font-weight: 400; line-height: 1.15; }
-    .ritual .how { margin: 0 0 3rem; font-size: 1rem; color: var(--powder-soft); font-style: italic; }
+    .ritual .how { margin: 0 0 3rem; font-size: 1.1rem; color: var(--powder-soft); font-style: italic; }
     .claims { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
     .claim {
       display: grid;
@@ -195,7 +199,7 @@
     .claim:hover, .claim.is-holding, .claim:focus-visible { color: var(--powder); }
     .ring { width: 2.75rem; height: 2.75rem; }
     .ring circle { fill: none; stroke-width: 2; }
-    .ring .track { stroke: rgba(242, 230, 225, 0.25); }
+    .ring .track { stroke: rgba(237, 227, 204, 0.25); }
     .ring .fill {
       stroke: var(--candle);
       stroke-dasharray: 113.1;
@@ -207,12 +211,12 @@
       position: fixed; z-index: 11;
       top: calc(1rem + env(safe-area-inset-top, 0px));
       right: max(1rem, env(safe-area-inset-right, 0px));
-      background: rgba(20, 5, 9, 0.55); border: 1px solid rgba(242, 230, 225, 0.25);
+      background: rgba(6, 11, 26, 0.55); border: 1px solid rgba(237, 227, 204, 0.25);
       padding: 0.45rem 0.85rem; cursor: pointer;
       font-size: 0.875rem; font-style: italic; color: var(--powder-soft);
       display: inline-flex; align-items: center; gap: 0.5rem;
     }
-    .sound-toggle:hover { color: var(--powder); border-color: rgba(242, 230, 225, 0.5); }
+    .sound-toggle:hover { color: var(--powder); border-color: rgba(237, 227, 204, 0.5); }
     .sound-toggle .wave { width: 1.1rem; height: 0.8rem; }
     .sound-toggle .wave path { stroke: currentColor; fill: none; stroke-width: 1.4; stroke-linecap: round; }
     .sound-toggle[aria-pressed="false"] .wave .on { display: none; }
@@ -220,7 +224,7 @@
     .ritual-nav { display: flex; gap: 2.5rem; margin-top: 4rem; }
     .ritual-nav .skip { margin-top: 0; }
     .reading-nav { display: flex; align-items: baseline; gap: 2rem; flex-wrap: wrap; }
-    .skip { margin-top: 4rem; font-size: 0.9375rem; color: var(--powder-soft); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.22em; align-self: flex-start; }
+    .skip { margin-top: 4rem; font-size: 1.05rem; color: var(--powder-soft); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.22em; align-self: flex-start; }
 
     /* Reading */
     .reading .echo { margin: 0 0 0.6rem; font-style: italic; font-size: clamp(1.25rem, 3vw, 1.625rem); line-height: 1.4; color: var(--powder-soft); }
@@ -254,15 +258,15 @@
     }
     .room-name em { font-weight: 400; }
     .room p { max-width: 34rem; margin: 0 0 1.25rem; }
-    .room .quiet { color: var(--powder-soft); font-size: 1rem; }
+    .room .quiet { color: var(--powder-soft); font-size: 1.1rem; }
     .yours { font-style: italic; color: var(--candle); margin: 0 0 1.5rem; font-size: 1.0625rem; }
     .price { font-variant-numeric: lining-nums; color: var(--powder-soft); }
     /* Plain terms beneath the invitation: what she receives, the price, what happens next */
     .terms {
       display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1.25rem;
       margin: 1.75rem 0 1.25rem; padding-top: 1rem; max-width: 34rem;
-      border-top: 1px solid rgba(242, 230, 225, 0.18);
-      font-size: 1rem; line-height: 1.5;
+      border-top: 1px solid rgba(237, 227, 204, 0.18);
+      font-size: 1.1rem; line-height: 1.5;
     }
     .terms dt { color: var(--powder-soft); font-style: italic; }
     .terms dd { margin: 0; font-variant-numeric: lining-nums; }
@@ -271,7 +275,7 @@
       display: inline-block; margin-top: 1rem;
       font-size: 1.125rem;
     }
-    .been-here { font-size: 0.9375rem; color: var(--powder-soft); font-style: italic; }
+    .been-here { font-size: 1.05rem; color: var(--powder-soft); font-style: italic; }
 
     .library { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
     .library img { width: 100%; height: auto; display: block; box-shadow: 18px 22px 0 rgba(0,0,0,0.35); }
@@ -284,12 +288,12 @@
     /* Request overlay */
     .request {
       position: fixed; inset: 0; z-index: 10;
-      background: #0B0306;
+      background: #070C1C;
       overflow-y: auto;
     }
     .request .canvas { max-width: 44rem; }
     .request label { display: block; font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 1.2; margin: 0 0 1.5rem; }
-    .request .hint { margin: -0.75rem 0 1.5rem; font-size: 1rem; color: var(--powder-soft); font-style: italic; }
+    .request .hint { margin: -0.75rem 0 1.5rem; font-size: 1.1rem; color: var(--powder-soft); font-style: italic; }
     .request textarea, .request input[type="email"] {
       width: 100%;
       background: transparent;
@@ -301,24 +305,58 @@
     }
     .request textarea:focus, .request input:focus { outline: none; border-bottom-color: var(--candle); }
     .request .row { display: flex; gap: 2rem; align-items: baseline; margin-top: 2.5rem; }
-    .linkish { background: none; border: 0; padding: 0; cursor: pointer; color: var(--powder-soft); text-decoration: underline; text-underline-offset: 0.22em; font-size: 1rem; }
-    .request .error { color: var(--candle); font-size: 1rem; margin-top: 1rem; min-height: 1.5em; }
+    .linkish { background: none; border: 0; padding: 0; cursor: pointer; color: var(--powder-soft); text-decoration: underline; text-underline-offset: 0.22em; font-size: 1.1rem; }
+    .request .error { color: var(--candle); font-size: 1.1rem; margin-top: 1rem; min-height: 1.5em; }
 
     footer.sign-off {
       padding: 6rem var(--gutter) 3rem;
       max-width: 62rem; margin: 0 auto;
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem;
-      font-size: 0.9375rem; color: var(--powder-soft);
+      font-size: 1.05rem; color: var(--powder-soft);
     }
 
     @media (max-width: 720px) {
       .room-split, .room-split.flip { grid-template-columns: 1fr; }
       .room-split .plate { order: -1; max-width: 22rem; }
-      .scenes::after { background: linear-gradient(0deg, rgba(20,5,9,0.85) 0%, rgba(20,5,9,0.45) 55%, rgba(20,5,9,0.15) 100%); }
+      .scenes::after { background: linear-gradient(0deg, rgba(6,11,26,0.85) 0%, rgba(6,11,26,0.45) 55%, rgba(6,11,26,0.15) 100%); }
       .library { grid-template-columns: 1fr; }
       .library img { max-width: 12rem; }
       .room { padding-top: 14vh; }
       }
+
+
+    /* The guide's page frame: a double gold hairline with flourished corners */
+    .frame { position: fixed; inset: 14px; z-index: 3; pointer-events: none; border: 1px solid var(--line); }
+    .frame::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(212, 176, 106, 0.18); }
+    .frame svg { position: absolute; width: 34px; height: 34px; color: var(--candle); }
+    .frame .tl { top: -6px; left: -6px; }
+    .frame .tr { top: -6px; right: -6px; transform: scaleX(-1); }
+    .frame .bl { bottom: -6px; left: -6px; transform: scaleY(-1); }
+    .frame .br { bottom: -6px; right: -6px; transform: scale(-1, -1); }
+    @media (max-width: 720px) { .frame { inset: 8px; } .frame svg { width: 24px; height: 24px; } }
+
+    /* Headings in pale gold, with the guide's small diamond rule beneath */
+    .room-name, .threshold h1, .ritual .lead, .reading .verdict, .request label { color: var(--gold-pale); font-weight: 400; }
+    .room-name::after {
+      content: ""; display: block; width: 84px; height: 9px; margin-top: 1.1rem;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 9'%3E%3Cpath d='M0 4.5h34M50 4.5h34' stroke='%23D4B06A' stroke-width='.8'/%3E%3Cpath d='M42 .5l4 4-4 4-4-4z' fill='none' stroke='%23D4B06A' stroke-width='.8'/%3E%3C/svg%3E") no-repeat;
+    }
+    .wordmark { letter-spacing: 0.08em; }
+
+    /* Buttons as framed gold labels, like the guide's boxes */
+    .press {
+      background: transparent; color: var(--gold-pale);
+      border: 1px solid var(--line); box-shadow: inset 0 0 0 4px transparent;
+      padding: 0.95rem 1.9rem; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.85rem;
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    .press:hover { background: rgba(212, 176, 106, 0.1); border-color: var(--candle); }
+    .press:active { transform: none; box-shadow: none; }
+
+    /* Plain terms in a hairline box, labels in small spaced gold caps */
+    .terms { border: 1px solid var(--line) !important; padding: 1.1rem 1.3rem !important; }
+    .terms dt { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.72rem; font-style: normal !important; color: var(--candle) !important; padding-top: 0.25rem; }
+    .yours { letter-spacing: 0.04em; }
 
     @media (prefers-reduced-motion: reduce) {
       :root { --fade: 0.01s; }
@@ -339,6 +377,7 @@
     </svg>
   </div>
   <div class="vignette" aria-hidden="true"></div>
+  <div class="frame" aria-hidden="true"><svg class="tl" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 32V8a6 6 0 0 1 6-6h24" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M6 32V12a6 6 0 0 1 6-6h20" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M8 8l3-3 3 3-3 3z" fill="currentColor"/></svg><svg class="tr" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 32V8a6 6 0 0 1 6-6h24" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M6 32V12a6 6 0 0 1 6-6h20" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M8 8l3-3 3 3-3 3z" fill="currentColor"/></svg><svg class="bl" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 32V8a6 6 0 0 1 6-6h24" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M6 32V12a6 6 0 0 1 6-6h20" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M8 8l3-3 3 3-3 3z" fill="currentColor"/></svg><svg class="br" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 32V8a6 6 0 0 1 6-6h24" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M6 32V12a6 6 0 0 1 6-6h20" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M8 8l3-3 3 3-3 3z" fill="currentColor"/></svg></div>
   <div class="scenes" aria-hidden="true">
     <video class="scene" data-scene="threshold" muted loop playsinline preload="auto" poster="media/threshold.jpg"><source src="media/threshold.mp4" type="video/mp4"></video>
     <video class="scene" data-scene="smoke" muted loop playsinline preload="none" poster="media/smoke.jpg"><source src="media/smoke.mp4" type="video/mp4"></video>
@@ -396,7 +435,21 @@
         </div>
       </section>
 
-      <section class="room" id="library" data-depth="0.18" data-scene="none">
+      <section class="room" id="sacred-no" data-depth="0.18" data-scene="none">
+        <div class="room-split flip">
+          <figure class="plate plate-tall plate-arch ink"><img src="media/sacred-no.jpg" alt="A woman in silhouette, in profile, lit in rose and amber" loading="lazy"></figure>
+          <div>
+            <p class="yours ink" hidden>This one is yours.</p>
+            <h2 class="room-name ink">The Sacred No</h2>
+            <p class="ink">For the yes you've been saying in someone else's voice. A guided audio practice, a ritual guide, and the words for no when no has always cost you something.</p>
+            <dl class="terms ink"><dt>Inside</dt><dd>A 3-minute guided audio ritual, a 17-page ritual guide (PDF), four scripts for hard conversations (work, family, partner, body), five journal reflections and five affirmations</dd><dt>Time</dt><dd>About 30 minutes</dd><dt>Price</dt><dd>$47, once</dd><dt>Next</dt><dd>Instant digital download from Pensight; nothing is shipped</dd><dt>Private</dt><dd>Delivered to your inbox through Pensight. Cherie never shares or sells your details.</dd></dl>
+            <a class="take ink" href="https://pensight.com/x/cherielinda/the-sacred-no" data-track="product-sacred-no">Receive The Sacred No</a>
+            <p class="been-here ink" hidden>You've been here before.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="room" id="library" data-depth="0.32" data-scene="none">
         <div class="library">
           <img class="ink" src="book_cover.jpg" width="1600" height="2560" alt="Cover of I Don't Argue by Cherie Linda" loading="lazy">
           <div>
@@ -409,25 +462,11 @@
         </div>
       </section>
 
-      <section class="room" id="sacred-no" data-depth="0.32" data-scene="none">
-        <div class="room-split flip">
-          <figure class="plate plate-tall plate-arch ink"><img src="media/sacred-no.jpg" alt="A woman in silhouette, in profile, lit in rose and amber" loading="lazy"></figure>
-          <div>
-            <p class="yours ink" hidden>This one is yours.</p>
-            <h2 class="room-name ink">The Sacred No</h2>
-            <p class="ink">For the yes you've been saying in someone else's voice. A guided audio practice, a ritual guide, and the words for no when no has always cost you something.</p>
-            <dl class="terms ink"><dt>Inside</dt><dd>A ritual guide (PDF), a guided audio practice (MP3), journal prompts and boundary affirmations</dd><dt>Price</dt><dd>$147, once</dd><dt>Next</dt><dd>Instant download from Pensight</dd></dl>
-            <a class="take ink" href="https://pensight.com/x/cherielinda/the-sacred-no" data-track="product-sacred-no">Receive The Sacred No</a>
-            <p class="been-here ink" hidden>You've been here before.</p>
-          </div>
-        </div>
-      </section>
-
       <section class="room" id="inner-daughter" data-depth="0.44" data-scene="inner-daughter">
         <p class="yours ink" hidden>This one is yours.</p>
         <h2 class="room-name ink">The Inner Daughter</h2>
         <p class="ink">For the one who became the adult too early. An audio journey called <em>You Were Always the Child</em>, a guided video, and a ritual guide for setting it down.</p>
-        <dl class="terms ink"><dt>Inside</dt><dd>A ritual guide (PDF) with prompts for release and reparenting, a captioned guided video, and the audio journey <em>You Were Always the Child</em> (MP3)</dd><dt>Price</dt><dd>$297, once</dd><dt>Next</dt><dd>Instant download from Pensight</dd></dl>
+        <dl class="terms ink"><dt>Inside</dt><dd>A ritual guide (PDF) with prompts for release and reparenting, a captioned guided video, and the audio journey <em>You Were Always the Child</em> (MP3)</dd><dt>Price</dt><dd>$297, once</dd><dt>Next</dt><dd>Instant download from Pensight</dd><dt>Private</dt><dd>Delivered to your inbox through Pensight. Cherie never shares or sells your details.</dd></dl>
         <a class="take ink" href="https://pensight.com/x/cherielinda/inner-daughter" data-track="product-inner-daughter">Receive The Inner Daughter</a>
         <p class="been-here ink" hidden>You've been here before.</p>
       </section>
@@ -435,25 +474,11 @@
       <section class="room" id="velvet-room" data-depth="0.58" data-scene="velvet">
         <p class="yours ink" hidden>This one is yours.</p>
         <h2 class="room-name ink">The Velvet Room</h2>
-        <p class="ink">Five audio rituals and five ritual videos, among them <em>The Inner No</em>, <em>The Sacred Closure</em>, and <em>Energy Alchemy</em>. Both ritual guides are inside. Everything, kept in one place.</p>
+        <p class="ink">Five audio rituals and five ritual videos, among them <em>The Inner No</em>, <em>The Sacred Closure</em>, and <em>Energy Alchemy</em>. The Inner Daughter ritual guide is inside. Everything, kept in one place.</p>
 
-        <dl class="terms ink"><dt>Inside</dt><dd>Five audio rituals (MP3), five ritual videos (MP4), and both ritual guides (PDF)</dd><dt>Price</dt><dd>$497, once. The two guides alone are $444.</dd><dt>Next</dt><dd>Delivered through Pensight</dd></dl>
+        <dl class="terms ink"><dt>Inside</dt><dd>Five audio rituals (MP3), five ritual videos (MP4), and The Inner Daughter ritual guide (PDF)</dd><dt>Price</dt><dd>$497, once</dd><dt>Next</dt><dd>Delivered through Pensight</dd><dt>Private</dt><dd>Delivered to your inbox through Pensight. Cherie never shares or sells your details.</dd></dl>
         <a class="take ink" href="https://pensight.com/x/cherielinda/the-velvet-room" data-track="product-velvet-room">Enter The Velvet Room</a>
         <p class="been-here ink" hidden>You've been here before.</p>
-      </section>
-
-      <section class="room" id="membership" data-depth="0.7" data-scene="none">
-        <div class="room-split">
-          <div>
-            <p class="yours ink" hidden>This one is yours.</p>
-            <h2 class="room-name ink">The room that changes</h2>
-            <p class="ink">Something new is left here each month, only for the women who hold a key. A new ritual, guides for resetting your body and your calendar, and two questions a month that I answer myself.</p>
-            <dl class="terms ink"><dt>Inside</dt><dd>A new members-only audio ritual each month, guides for your body and your calendar, two questions a month answered directly, private drops and early access</dd><dt>Price</dt><dd>$97 a month, renewing monthly</dd><dt>Next</dt><dd>Join on Pensight</dd></dl>
-            <a class="take ink" href="https://pensight.com/x/cherielinda" data-track="product-membership">Take a key</a>
-            <p class="been-here ink" hidden>You've been here before.</p>
-          </div>
-          <figure class="plate plate-tall plate-arch ink"><img src="media/membership.jpg" alt="A woman's profile in silhouette against warm light" loading="lazy"></figure>
-        </div>
       </section>
 
       <section class="room" id="midnight" data-depth="0.84" data-scene="none">
@@ -463,20 +488,7 @@
           <p class="midnight-line ink" id="midnight-line"></p>
           <p class="quiet ink">It changes every night. The room closes at four.</p>
         </div>
-        <p class="locked ink" id="midnight-locked">This room opens after dark. Come back after nine.</p>
-      </section>
-
-      <section class="room" id="private" data-depth="1" data-scene="none">
-        <div class="room-split flip">
-          <figure class="plate plate-tall plate-arch ink"><img style="object-position: 38% 22%" src="media/private.jpg" alt="Close on a woman's lips and jaw in soft gold light" loading="lazy"></figure>
-          <div>
-            <p class="yours ink" hidden>This one is yours.</p>
-            <h2 class="room-name ink">The private room</h2>
-            <p class="ink">Tell me the moment you're in. I'll record a ritual for it, five to ten minutes in my voice, and send it only to you.</p>
-            <dl class="terms ink"><dt>Inside</dt><dd>One audio ritual, five to ten minutes, made for your moment</dd><dt>Price</dt><dd>$697</dd><dt>Next</dt><dd>Send a short request here. Your ritual arrives by email within a few days.</dd></dl>
-            <button class="press ink" id="open-request">Make a request</button>
-          </div>
-        </div>
+        <p class="locked ink" id="midnight-locked">This room opens after dark. After nine, a new line is left here each night.</p>
       </section>
 
       <footer class="sign-off">
@@ -534,7 +546,7 @@
     memory.visits += 1; remember();
 
     /* ---------- Atmosphere ---------- */
-    var depthColors = [[58,15,25],[42,12,18],[26,7,12],[12,3,6]];
+    var depthColors = [[16,27,54],[12,21,44],[9,15,33],[5,9,21]];
     function setDepth(d) {
       d = Math.max(0, Math.min(1, d));
       var seg = d * (depthColors.length - 1), i = Math.min(Math.floor(seg), depthColors.length - 2), t = seg - i;
@@ -770,7 +782,7 @@
       { lead: 'What you want from this house.', opts: [
         ['Somewhere to return to, month after month.', 'member'],
         ['All of it, in one place, to keep.', 'velvet'],
-        ['A voice that speaks to my exact moment.', 'whisper'] ] }
+        ['Words I can use the next time someone asks too much.', 'whisper'] ] }
     ];
     var claims = [], ritual = $('#ritual');
     var HOLD = reduced ? 900 : 1400, RING = 113.1;
@@ -862,8 +874,8 @@
     };
     function roomFor(c) {
       var want = c[3] && c[3].key;
-      if (want === 'member') return 'membership';
-      if (want === 'whisper') return 'private';
+      if (want === 'member') return 'velvet-room';
+      if (want === 'whisper') return 'sacred-no';
       if (want === 'velvet') return 'velvet-room';
       return 'sacred-no';
     }
@@ -940,7 +952,7 @@
 
     /* ---------- Private request ---------- */
     var req = $('#request'), form = $('#request-form'), q = 0, qs = form.querySelectorAll('.q'), err = $('#q-error'), opener = null;
-    $('#open-request').addEventListener('click', function (e) {
+    var openReq = $('#open-request'); if (openReq) openReq.addEventListener('click', function (e) {
       sound.touch(); sound.fabric(); opener = e.currentTarget;
       q = 0; qs.forEach(function (el, i) { el.hidden = i !== 0; });
       $('#q-next').textContent = 'Continue'; err.textContent = ''; $('#q-row').hidden = false; $('#q-copy').textContent = 'Copy my request';
