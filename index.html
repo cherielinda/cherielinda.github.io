@@ -569,26 +569,30 @@
       sound.depth(d);
     }
 
-    /* ---------- Sound: a room tone, only after she chooses it ---------- */
-    // One house, not eight soundtracks: a single room tone that shifts slightly from room to room.
+    /* ---------- Sound: a real room, only after she chooses it ---------- */
+    // Rain far off and a low fire, no notes anywhere. Two loops of different lengths (137s, 77s),
+    // so the pair never lines up the same way twice. On top, three small moments: a rustle of
+    // fabric when she claims her room, a page turning in the library, a match struck at midnight.
+    // The Velvet Room has its own record: a soft Rhodes, a low plucked note, a faint crackle,
+    // made fresh while she stays, a phrase at a time, never a loop.
     var sound = (function () {
-      var ctx = null, master, bed, warmth, room, verb, on = false, muted = false, ducked = false, tone = 0.4;
-      // Which room tone to use: 'chord' (a warm held E major chord) or 'air' (room air only, no pitch)
-      var BED = 'chord';
-      var BED_URL = 'audio/room-tone-' + BED + '.mp3', PAD = 0.5, LOOP = 64, BASE = 0.6;
-      // E major: used once, for the two notes when the reading appears
-      var chord = [164.81, 246.94, 311.13, 415.30, 369.99];
-      // per room: level, how much top end is let through, and how often a candle ticks
+      var ctx = null, master, warmth, verb, on = false, muted = false, ducked = false, tone = 0.4;
+      var PAD = 0.5, LAYERS = { rain:  { url: 'audio/room-rain.mp3',  loop: 136, base: 0.9 },
+                                fire:  { url: 'audio/room-fire.mp3',  loop: 76,  base: 0.75 },
+                                vinyl: { url: 'audio/room-vinyl.mp3', loop: 64,  base: 0.6, lazy: true } };
+      // the Velvet Room's record, in D: Rhodes notes from a D major 9, and three low notes under them
+      var MID = ['d4', 'fs4', 'a4', 'cs5', 'e5', 'fs5'], LOW = ['d2', 'a1', 'fs2'], notes = {}, notesAsked = false;
+      var music = false, settleT = 0, leaveT = 0, phraseT = 0, pos = 2, keys, played = 0;
+      var MOMENTS = { rustle: 0.22, page: 0.2, match: 0.24 }, buffers = {}, heard = {};
+      // per room: how much rain, how much fire, how much top end is let through
       var ROOMS = {
-        door:            { level: 1.0,  cut: 9000,  ticks: 1.0 },
-        vestibule:       { level: 1.0,  cut: 11000, ticks: 1.0 },
-        library:         { level: 0.85, cut: 6000,  ticks: 0.8 },
-        'sacred-no':     { level: 0.85, cut: 5500,  ticks: 0.8 },
-        'inner-daughter':{ level: 0.85, cut: 5500,  ticks: 0.8 },
-        'velvet-room':   { level: 0.75, cut: 3200,  ticks: 0.35 },
-        membership:      { level: 0.75, cut: 3500,  ticks: 0.5 },
-        midnight:        { level: 0.25, cut: 1800,  ticks: 0 },
-        'private':       { level: 0.55, cut: 2600,  ticks: 0.3 }
+        door:            { rain: 1.0,  fire: 0.6,  cut: 9000 },
+        vestibule:       { rain: 1.0,  fire: 0.6,  cut: 9000 },
+        'sacred-no':     { rain: 0.85, fire: 0.85, cut: 7000 },
+        library:         { rain: 0.7,  fire: 1.0,  cut: 6500 },
+        'inner-daughter':{ rain: 0.8,  fire: 0.9,  cut: 6000 },
+        'velvet-room':   { rain: 0.6,  fire: 1.0,  cut: 4500, record: true },
+        midnight:        { rain: 1.0,  fire: 0.3,  cut: 3500 }
       };
       var current = ROOMS.door;
       function impulse(sec) {
@@ -596,76 +600,93 @@
         for (var c = 0; c < 2; c++) { var d = buf.getChannelData(c); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); }
         return buf;
       }
+      function load(url) {
+        return fetch(url).then(function (r) { return r.arrayBuffer(); })
+          .then(function (data) { return new Promise(function (res, rej) { ctx.decodeAudioData(data, res, rej); }); });
+      }
       function start() {
         if (on) return;
         try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
         master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
         warmth = ctx.createBiquadFilter(); warmth.type = 'lowpass'; warmth.frequency.value = current.cut; warmth.Q.value = 0.5;
-        room = ctx.createGain(); room.gain.value = current.level;
-        bed = ctx.createGain(); bed.gain.value = 0;
-        bed.connect(warmth); warmth.connect(room); room.connect(master);
-        verb = ctx.createConvolver(); verb.buffer = impulse(1.6);
-        var wet = ctx.createGain(); wet.gain.value = 0.3; verb.connect(wet); wet.connect(master);
+        warmth.connect(master);
+        verb = ctx.createConvolver(); verb.buffer = impulse(1.4);
+        var wet = ctx.createGain(); wet.gain.value = 0.18; verb.connect(wet); wet.connect(master);
+        // the record's own path: Rhodes drifts slowly left and right, the low notes stay centred
+        keys = ctx.createGain(); keys.gain.value = 1;
+        if (ctx.createStereoPanner) {
+          var pan = ctx.createStereoPanner(), lfo = ctx.createOscillator(), depth = ctx.createGain();
+          lfo.frequency.value = 2.6; depth.gain.value = 0.3; lfo.connect(depth); depth.connect(pan.pan); lfo.start();
+          keys.connect(pan); pan.connect(master); pan.connect(verb);
+        } else { keys.connect(master); keys.connect(verb); }
         on = true; setLevel();
-        // no chime, no reveal: the quiet simply changes
-        fetch(BED_URL).then(function (r) { return r.arrayBuffer(); })
-          .then(function (data) { return new Promise(function (res, rej) { ctx.decodeAudioData(data, res, rej); }); })
-          .then(function (buf) {
-            var src = ctx.createBufferSource();
-            src.buffer = buf; src.loop = true;
-            src.loopStart = PAD; src.loopEnd = Math.min(PAD + LOOP, buf.duration);
-            src.connect(bed); src.start(0, PAD);
-            bed.gain.setTargetAtTime(BASE, ctx.currentTime, 1.5);
-          })
-          .catch(function () { /* without the room tone, the touches still play */ });
-        setTimeout(candle, 6000);
-      }
-      function setLevel() { if (on) master.gain.setTargetAtTime(muted ? 0 : 0.5 * tone * (ducked ? 0.18 : 1), ctx.currentTime, muted ? 0.35 : 1.5); }
-      function noise(sec) {
-        var n = Math.floor(ctx.sampleRate * sec), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
-        for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-        var src = ctx.createBufferSource(); src.buffer = b; return src;
-      }
-      // a tiny wick tick, a few seconds apart, never on a pattern
-      function candle() {
-        if (!on) return;
-        if (!muted && current.ticks > 0 && Math.random() < current.ticks) {
-          var t = ctx.currentTime, count = 1 + (Math.random() < 0.35 ? 1 : 0);
-          for (var j = 0; j < count; j++) {
-            var at = t + j * (0.012 + Math.random() * 0.03);
-            var src = noise(0.004), f = ctx.createBiquadFilter(), g = ctx.createGain();
-            f.type = 'bandpass'; f.frequency.value = 2500 + Math.random() * 2500; f.Q.value = 0.9;
-            g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.05 + Math.random() * 0.05, at + 0.0008); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.004);
-            src.connect(f); f.connect(g); g.connect(master); src.start(at);
-          }
-        }
-        setTimeout(candle, 4000 + Math.random() * 10000);
-      }
-      // felt meeting warm wood: a short, damped, rounded contact
-      function felt(level) {
-        if (!on) return;
-        var t = ctx.currentTime;
-        [[230, 0.07, 1], [610, 0.035, 0.45]].forEach(function (p) {
-          var o = ctx.createOscillator(), g = ctx.createGain();
-          o.frequency.setValueAtTime(p[0] * 1.04, t); o.frequency.exponentialRampToValueAtTime(p[0], t + 0.02);
-          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level * p[2], t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + p[1]);
-          o.connect(g); g.connect(master); o.start(t); o.stop(t + p[1] + 0.02);
+        Object.keys(LAYERS).forEach(function (name) { if (!LAYERS[name].lazy) layer(name); });
+        Object.keys(MOMENTS).forEach(function (name) {
+          load('audio/moment-' + name + '.mp3').then(function (buf) { buffers[name] = buf; }).catch(function () {});
         });
-        var src = noise(0.03), lp = ctx.createBiquadFilter(), ng = ctx.createGain();
-        lp.type = 'lowpass'; lp.frequency.value = 2200;
-        ng.gain.setValueAtTime(0.0001, t); ng.gain.exponentialRampToValueAtTime(level * 0.35, t + 0.002); ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.012);
-        src.connect(lp); lp.connect(ng); ng.connect(master); ng.connect(verb); src.start(t);
       }
-      // a soft electric-piano note
-      function bloom(freq, level, delay) {
+      function layer(name) {
+        var L = LAYERS[name]; if (L.gain) return;
+        L.gain = ctx.createGain(); L.gain.gain.value = 0; L.gain.connect(warmth);
+        load(L.url).then(function (buf) {
+          var src = ctx.createBufferSource();
+          src.buffer = buf; src.loop = true;
+          src.loopStart = PAD; src.loopEnd = Math.min(PAD + L.loop, buf.duration);
+          src.connect(L.gain); src.start(0, PAD);
+          L.ready = true; levels();
+        }).catch(function () { /* the house is still quiet and whole without it */ });
+      }
+      // how much of each layer this room, and the record, call for
+      function levels() {
+        var target = { rain: current.rain * (music ? 0.45 : 1), fire: current.fire, vinyl: music ? 1 : 0 };
+        Object.keys(LAYERS).forEach(function (name) {
+          var L = LAYERS[name]; if (L.ready) L.gain.gain.setTargetAtTime(L.base * target[name], ctx.currentTime, name === 'vinyl' ? 1.8 : 2.5);
+        });
+      }
+      function askNotes() {
+        if (notesAsked) return; notesAsked = true;
+        MID.concat(LOW).forEach(function (n) { load('audio/velvet-' + n + '.mp3').then(function (b) { notes[n] = b; }).catch(function () {}); });
+        layer('vinyl');
+      }
+      function note(name, at, gain, path) {
+        if (!notes[name]) return;
+        var src = ctx.createBufferSource(), g = ctx.createGain();
+        src.buffer = notes[name]; g.gain.value = gain;
+        src.connect(g); g.connect(path); src.start(at); played++;
+      }
+      // one phrase: maybe a low note, two to four Rhodes notes stepping nearby, then a long rest
+      function phrase() {
+        if (!music) return;
+        var t = ctx.currentTime + 0.05;
+        if (Math.random() < 0.85) { note(LOW[Math.floor(Math.random() * LOW.length)], t, 0.8 + Math.random() * 0.25, master); }
+        var count = 2 + Math.floor(Math.random() * 3), steps = [-2, -1, 1, 1, 2];
+        for (var i = 0; i < count; i++) {
+          pos = Math.max(0, Math.min(MID.length - 1, pos + steps[Math.floor(Math.random() * steps.length)]));
+          note(MID[pos], t + 0.05, 0.75 + Math.random() * 0.45, keys);
+          t += 0.8 + Math.random() * 0.8;
+        }
+        phraseT = setTimeout(phrase, (t - ctx.currentTime + 4 + Math.random() * 3.5) * 1000);
+      }
+      // the record starts only once she has settled in the room, and stops only once she has left it;
+      // stopping means no new phrase, so the notes already sounding ring out on their own
+      function startRecord() { if (music || !on) return; music = true; askNotes(); levels(); phraseT = setTimeout(phrase, 1200); }
+      function stopRecord() { if (!music) return; music = false; clearTimeout(phraseT); levels(); }
+      function setLevel() { if (on) master.gain.setTargetAtTime(muted ? 0 : 0.8 * tone * (ducked ? 0.18 : 1), ctx.currentTime, muted ? 0.35 : 1.5); }
+      function play(name) {
+        if (!on || muted || !buffers[name]) return;
+        var src = ctx.createBufferSource(), g = ctx.createGain();
+        src.buffer = buffers[name]; g.gain.value = MOMENTS[name];
+        src.connect(g); g.connect(master); g.connect(verb); src.start();
+      }
+      // pressing a control: the softest touch, no pitch
+      function tap(level) {
         if (!on) return;
-        var t = ctx.currentTime + (delay || 0);
-        var car = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain(), amp = ctx.createGain();
-        car.frequency.value = freq; mod.frequency.value = freq;
-        mg.gain.setValueAtTime(freq * 1.4, t); mg.gain.exponentialRampToValueAtTime(freq * 0.05, t + 1.6);
-        amp.gain.setValueAtTime(0.0001, t); amp.gain.exponentialRampToValueAtTime(level || 0.08, t + 0.05); amp.gain.exponentialRampToValueAtTime(0.0001, t + 4.5);
-        mod.connect(mg); mg.connect(car.frequency); car.connect(amp); amp.connect(verb); amp.connect(master);
-        car.start(t); mod.start(t); car.stop(t + 4.6); mod.stop(t + 4.6);
+        var t = ctx.currentTime, n = Math.floor(ctx.sampleRate * 0.03), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+        for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+        var src = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+        src.buffer = b; lp.type = 'lowpass'; lp.frequency.value = 1400;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.02);
+        src.connect(lp); lp.connect(g); g.connect(master); src.start(t);
       }
       return {
         start: start,
@@ -679,33 +700,31 @@
         },
         level: function (v) { tone = v; setLevel(); },
         depth: function () {},
-        // a slight shift of the same room tone, never a new soundtrack
+        // the same room, a little more fire or a little more rain
         room: function (id) {
           current = ROOMS[id] || ROOMS.door;
           if (!on) return;
-          room.gain.setTargetAtTime(current.level, ctx.currentTime, 2.5);
+          levels();
+          if (id === 'inner-daughter' || current.record) askNotes();   // fetch the record a room early
+          clearTimeout(settleT); clearTimeout(leaveT);
+          if (current.record) { if (!music) settleT = setTimeout(startRecord, 2000); }
+          else if (music) { leaveT = setTimeout(stopRecord, 1500); }
           warmth.frequency.setTargetAtTime(current.cut, ctx.currentTime, 2.5);
+          // once per visit: a page in the library, a match at midnight
+          var once = { library: 'page', midnight: 'match' }[id];
+          if (once && !heard[id]) { heard[id] = true; setTimeout(function () { play(once); }, 900); }
         },
-        // pressing a control
-        touch: function () { felt(0.05); },
-        // claiming a declaration: one damped contact, not a reward
-        claim: function () { felt(0.11); },
-        // heavy fabric, short and close, at a few chosen thresholds
-        fabric: function () {
-          if (!on) return;
-          var t = ctx.currentTime, src = noise(0.6), f = ctx.createBiquadFilter(), g = ctx.createGain();
-          f.type = 'bandpass'; f.Q.value = 0.9;
-          f.frequency.setValueAtTime(1800, t); f.frequency.exponentialRampToValueAtTime(800, t + 0.5);
-          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
-          src.connect(f); f.connect(g); g.connect(master); src.start(t);
-        },
-        // once only: two notes when her reading appears
-        reading: function () {
-          if (!on) return;
-          bloom(chord[1] * 2, 0.06); bloom(chord[3] * 2, 0.045, 0.32);
-        }
+        touch: function () { tap(0.03); },
+        // claiming a declaration: fabric, close
+        claim: function () { play('rustle'); },
+        fabric: function () { play('rustle'); },
+        // the reading arrives in silence; no notes
+        reading: function () {},
+        state: function () { return { record: music, notes: played }; }
       };
     })();
+
+    if (/[?&]debug=1/.test(location.search)) window.__sound = sound;
 
     /* ---------- Scenes ---------- */
     function setScene(name) {
